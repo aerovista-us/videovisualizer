@@ -1,4 +1,4 @@
-# EchoVerse StageDeck — V0.7.1 Live Effect Recording Preview
+# EchoVerse StageDeck — V0.7.2 Element Forge Preview
 **EchoVerse Audio · An AeroVista LLC division**
 
 A local-first, keyboard-performed music-video studio. The stage is a 1920×1080 canvas; load a song, perform a visual world in time with the music, record the cues, refine the take, and capture the result. The permanent transport, sequencer and capture engine is separate from declarative production packs and reusable universal effects.
@@ -65,6 +65,7 @@ node tests/stage-samples.test.cjs
 node tests/macros-capture.test.cjs
 node tests/stage-library.test.cjs
 node tests/stage-live.test.cjs
+node tests/stage-elements.test.cjs
 ```
 These are module tests using simulated canvas/image interfaces, not real browser or recorder acceptance. There is no checked-in CI workflow yet. Do not claim production readiness from these tests alone.
 
@@ -76,3 +77,6 @@ Node 22 and an installed Chromium executable: `CHROMIUM_BIN=/path/to/chromium no
 
 ## Live effect recording
 Record effects while the song plays, including overdubs over existing automatic cues. See [timeline authoring](docs/timeline-authoring.md). Run `node tests/stage-live.test.cjs` and the updated browser regression harness.
+
+## Element Forge
+Ten API v3 procedural elements, a Prism Forge production, expanded FX catalog (16 types; eight assignable slots), and Workshop element geometry controls. See [element guide](docs/element-forge.md).

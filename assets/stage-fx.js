@@ -1,6 +1,6 @@
 'use strict';
 const StageFX=(function fxEngine(){
- const catalog=[["lightning","Lightning"],["shake","Camera shake"],["smoke","Smoke bloom"],["glitch","Digital glitch"],["distortion","Bass distortion"],["vignette","Vignette"],["sparks","Sparks"],["title","Kinetic title"],["wipe","Color wipe"],["letterbox","Letterbox"]];
+ const catalog=[["lightning","Lightning"],["shake","Camera shake"],["smoke","Smoke bloom"],["glitch","Digital glitch"],["distortion","Bass distortion"],["vignette","Vignette"],["sparks","Sparks"],["title","Kinetic title"],["wipe","Color wipe"],["letterbox","Letterbox"],["shockwave","Shockwave rings"],["flare","Lens flare"],["confetti","Celebration confetti"],["scan","Signal scan"],["impact","Impact burst"],["focus","Focus frame"]];
  const ids=catalog.map(x=>x[0]),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
  function num(x,min,max,d){x=x??d;if(typeof x!=="number"||!Number.isFinite(x)||x<min||x>max)throw Error("Invalid effect value");return x}
  function validate(o){if(!o||!ids.includes(o.type))throw Error("Unknown effect type");const color=o.color??"#69e9ef",label=o.label??catalog.find(x=>x[0]===o.type)[1];if(typeof color!=="string"||!/^#[0-9a-f]{6}$/i.test(color)||typeof label!=="string"||!label.trim()||label.length>32)throw Error("Invalid effect label or color");const text=o.text??"ECHOVERSE";if(typeof text!=="string"||text.length>100)throw Error("Invalid title");return{type:o.type,label,color,duration:num(o.duration,.1,10,1.2),intensity:num(o.intensity,0,1,.65),text}}
@@ -29,6 +29,12 @@ const StageFX=(function fxEngine(){
    if(fx.type==="vignette"){const g=c.createRadialGradient(w/2,h/2,h*.2,w/2,h/2,w*.6);g.addColorStop(0,fx.color+"00");g.addColorStop(1,fx.color);c.globalAlpha=strength*.65;c.fillStyle=g;c.fillRect(0,0,w,h)}
    if(fx.type==="title"){c.globalAlpha=Math.min(1,p*12,(1-p)*8)*v;c.textAlign="center";c.textBaseline="middle";c.font="900 "+Math.round(h*.105*(1+(motion?0:.12)*Math.sin(p*Math.PI)))+"px system-ui";c.strokeStyle="#080a12";c.lineWidth=8;c.strokeText(fx.text,w/2,h*.48,w*.9);c.fillText(fx.text,w/2,h*.48,w*.9)}
    
+   if(fx.type==="shockwave"){c.globalAlpha=strength*(gentle?.35:.7);c.lineWidth=3+v*8;for(let j=0;j<3;j++){c.beginPath();c.arc(w/2,h/2,Math.max(1,h*(.06+p*(motion?.25:.68)+j*.055)),0,Math.PI*2);c.stroke()}}
+   if(fx.type==="flare"){const x=w*(.18+p*(motion?.12:.64)),y=h*.36,g=c.createRadialGradient(x,y,0,x,y,w*.25);g.addColorStop(0,fx.color);g.addColorStop(1,fx.color+"00");c.fillStyle=g;c.globalAlpha=strength*(gentle?.16:.38);c.fillRect(0,0,w,h);c.globalAlpha=strength*.35;c.fillRect(x-w*.16,y-2,w*.32,4)}
+   if(fx.type==="confetti"){for(let j=0;j<48;j++){const x=noise(seed+j)*w,y=(noise(seed+j+80)*.5+p*(motion?.2:.75))*h;c.globalAlpha=strength*.75;c.fillStyle=j%3===0?"#ffffff":fx.color;c.save();c.translate(x,y);c.rotate(noise(j)*6+p*3);c.fillRect(-3,-7,6,14);c.restore()}}
+   if(fx.type==="scan"){c.globalAlpha=strength*.4;const y=h*p;c.fillRect(0,y,w,3+v*9);c.globalAlpha=strength*.12;for(let j=0;j<12;j++)c.fillRect(0,(y+j*23)%h,w,2)}
+   if(fx.type==="impact"){c.globalAlpha=strength*(gentle?.35:.7);c.lineWidth=3+v*4;for(let j=0;j<24;j++){const a=noise(seed+j)*Math.PI*2,r=h*(.07+p*(motion?.2:.55));c.beginPath();c.moveTo(w/2+Math.cos(a)*r,h/2+Math.sin(a)*r);c.lineTo(w/2+Math.cos(a)*(r+70*v),h/2+Math.sin(a)*(r+70*v));c.stroke()}}
+   if(fx.type==="focus"){c.globalAlpha=Math.min(1,p*8,(1-p)*8)*v;c.lineWidth=4;for(const sx of [-1,1])for(const sy of [-1,1]){const x=w/2+sx*w*.39,y=h/2+sy*h*.36;c.beginPath();c.moveTo(x-sx*80,y);c.lineTo(x,y);c.lineTo(x,y-sy*60);c.stroke()}}
    if(fx.type==="letterbox"){c.globalAlpha=Math.min(1,p*10,(1-p)*8)*v;c.fillRect(0,0,w,h*.12);c.fillRect(0,h*.88,w,h*.12)}
    c.restore()
   }
