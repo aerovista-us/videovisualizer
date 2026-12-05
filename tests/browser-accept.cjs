@@ -124,7 +124,7 @@ async function main(){
  await ev("$('trSlot').value='5';$('trSlot').dispatchEvent(new Event('change'));$('tlTime').value='4';$('tlAdd').click()");
  assert.equal(await ev("cues.filter(c=>c.key==='tr').length"),2);assert.equal(await ev("cues[1].transition.type"),'iris');
  await ev("updateTimeline(performance.now(),pos())");assert.equal(await ev("tlView.markers.find(m=>m.cue===cues[0]).y"),157);console.log('PASS dedicated transition timeline lane and duration markers');
- await ev("$('auto').checked=true;reconstruct(2.4)");console.log("TRANSITION DEBUG",await ev("JSON.stringify({auto:document.getElementById('auto').checked,cues:cues.map(c=>[c.time,c.key,c.transition?.duration]),cut:StageTimeline.upper(cues,2.399999),direct:StageTransitions.reconstruct(cues.slice(0,StageTimeline.upper(cues,2.399999)),2.4).length,events:transitionEvents.length})"));assert.equal(await ev('transitionEvents.length'),1);assert.ok(Math.abs(await ev("StageTransitions.progress(transitionEvents[0],2.4)")-.25)<1e-6);
+ await ev("stop();$('auto').checked=true;reconstruct(2.4)");assert.equal(await ev('transitionEvents.length'),1);assert.ok(Math.abs(await ev("StageTransitions.progress(transitionEvents[0],2.4)")-.25)<1e-6);
  await ev("reconstruct(4.5)");assert.equal(await ev('transitionEvents.length'),1);assert.equal(await ev("transitionEvents[0].time"),4);console.log('PASS transition playback state reconstructs correctly on seek');
  assert.equal(await ev("StageMacros.create('Transition macro',2,3,cues,project.pack,validCues).events[0].key"),'tr');
  assert.equal(await ev("snapshot().version"),4);assert.equal(await ev("StageLibrary.payload(snapshot()).size>0"),true);
