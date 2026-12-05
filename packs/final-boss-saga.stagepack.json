@@ -1,0 +1,319 @@
+{
+  "kind": "stagepack",
+  "apiVersion": 3,
+  "id": "aerovista-final-boss",
+  "version": "1.0.0",
+  "name": "AeroVista — Final Boss Saga",
+  "description": "Two-part original arcade campaign: seven division powers, The Static, critical health, reboot and unified final form.",
+  "assets": [],
+  "layers": [
+    {
+      "type": "saga",
+      "mode": "boot",
+      "color": "#f3c573",
+      "opacity": 1,
+      "count": 32,
+      "speed": 1,
+      "scale": 1
+    },
+    {
+      "type": "saga",
+      "mode": "round1",
+      "color": "#f3c573",
+      "opacity": 1,
+      "count": 32,
+      "speed": 1,
+      "scale": 1
+    },
+    {
+      "type": "saga",
+      "mode": "round2",
+      "color": "#f3c573",
+      "opacity": 1,
+      "count": 32,
+      "speed": 1,
+      "scale": 1
+    },
+    {
+      "type": "saga",
+      "mode": "critical",
+      "color": "#f3c573",
+      "opacity": 1,
+      "count": 32,
+      "speed": 1,
+      "scale": 1
+    },
+    {
+      "type": "saga",
+      "mode": "reboot",
+      "color": "#f3c573",
+      "opacity": 1,
+      "count": 32,
+      "speed": 1,
+      "scale": 1
+    },
+    {
+      "type": "saga",
+      "mode": "final",
+      "color": "#f3c573",
+      "opacity": 1,
+      "count": 32,
+      "speed": 1,
+      "scale": 1
+    },
+    {
+      "type": "saga",
+      "mode": "victory",
+      "color": "#f3c573",
+      "opacity": 1,
+      "count": 32,
+      "speed": 1,
+      "scale": 1
+    },
+    {
+      "type": "saga",
+      "mode": "over",
+      "color": "#f3c573",
+      "opacity": 1,
+      "count": 32,
+      "speed": 1,
+      "scale": 1
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Character select",
+      "background": "#0a0e16",
+      "accent": "#f3c573",
+      "caption": "",
+      "layers": [
+        0
+      ]
+    },
+    {
+      "name": "Round 1 — Built Different",
+      "background": "#0a0e16",
+      "accent": "#f3c573",
+      "caption": "",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "name": "Round 2 — Pressure",
+      "background": "#0a0e16",
+      "accent": "#f3c573",
+      "caption": "",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "name": "Critical health cliffhanger",
+      "background": "#0a0e16",
+      "accent": "#f3c573",
+      "caption": "",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "name": "Seven-force reboot",
+      "background": "#0a0e16",
+      "accent": "#f3c573",
+      "caption": "",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "name": "Final round — Final Form",
+      "background": "#0a0e16",
+      "accent": "#f3c573",
+      "caption": "",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "name": "Victory / high score",
+      "background": "#0a0e16",
+      "accent": "#f3c573",
+      "caption": "",
+      "layers": [
+        6
+      ]
+    },
+    {
+      "name": "Game over / tutorial",
+      "background": "#0a0e16",
+      "accent": "#f3c573",
+      "caption": "",
+      "layers": [
+        7
+      ]
+    }
+  ],
+  "pads": {
+    "1": {
+      "label": "Character select",
+      "action": "scene",
+      "index": 0
+    },
+    "2": {
+      "label": "Round 1",
+      "action": "scene",
+      "index": 1
+    },
+    "3": {
+      "label": "Round 2",
+      "action": "scene",
+      "index": 2
+    },
+    "4": {
+      "label": "Final round",
+      "action": "scene",
+      "index": 5
+    },
+    "5": {
+      "label": "Fight",
+      "action": "saga",
+      "event": "fight"
+    },
+    "6": {
+      "label": "Perfect",
+      "action": "saga",
+      "event": "perfect"
+    },
+    "7": {
+      "label": "K.O.",
+      "action": "saga",
+      "event": "ko"
+    },
+    "8": {
+      "label": "Victory",
+      "action": "scene",
+      "index": 6
+    },
+    "q": {
+      "label": "Left strike",
+      "action": "saga",
+      "event": "left"
+    },
+    "w": {
+      "label": "Right strike",
+      "action": "saga",
+      "event": "right"
+    },
+    "e": {
+      "label": "Counter",
+      "action": "saga",
+      "event": "counter"
+    },
+    "r": {
+      "label": "Combo",
+      "action": "saga",
+      "event": "combo"
+    },
+    "t": {
+      "label": "Super combo",
+      "action": "saga",
+      "event": "super"
+    },
+    "y": {
+      "label": "Critical health",
+      "action": "scene",
+      "index": 3
+    },
+    "a": {
+      "label": "NeXuS · Core Override",
+      "action": "saga",
+      "event": "nexus"
+    },
+    "s": {
+      "label": "Echo · Bass Breaker",
+      "action": "saga",
+      "event": "echo"
+    },
+    "d": {
+      "label": "SkyForge · Reality Forge",
+      "action": "saga",
+      "event": "skyforge"
+    },
+    "g": {
+      "label": "Lumina · Prism Strike",
+      "action": "saga",
+      "event": "lumina"
+    },
+    "h": {
+      "label": "Summit · Limit Break",
+      "action": "saga",
+      "event": "summit"
+    },
+    "j": {
+      "label": "Horizon · Sky Dominion",
+      "action": "saga",
+      "event": "horizon"
+    },
+    "k": {
+      "label": "Vespera · Legacy Seal",
+      "action": "saga",
+      "event": "vespera"
+    },
+    "z": {
+      "label": "AERO!",
+      "action": "saga",
+      "event": "aero"
+    },
+    "x": {
+      "label": "VISTA!",
+      "action": "saga",
+      "event": "vista"
+    },
+    "c": {
+      "label": "Where Vision Takes Flight",
+      "action": "saga",
+      "event": "vision"
+    },
+    "v": {
+      "label": "Game over",
+      "action": "scene",
+      "index": 7
+    },
+    "b": {
+      "label": "Seven-force reboot",
+      "action": "scene",
+      "index": 4
+    },
+    "n": {
+      "label": "No quit",
+      "action": "saga",
+      "event": "noquit"
+    },
+    "u": {
+      "label": "Boss mode",
+      "action": "saga",
+      "event": "boss"
+    },
+    "i": {
+      "label": "Guard",
+      "action": "saga",
+      "event": "guard"
+    },
+    "o": {
+      "label": "Dash",
+      "action": "saga",
+      "event": "dash"
+    },
+    "l": {
+      "label": "Power meter full",
+      "action": "saga",
+      "event": "charge"
+    },
+    "p": {
+      "label": "Final form",
+      "action": "saga",
+      "event": "boss"
+    }
+  }
+}

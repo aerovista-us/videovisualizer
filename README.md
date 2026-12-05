@@ -80,3 +80,6 @@ Record effects while the song plays, including overdubs over existing automatic 
 
 ## Element Forge
 Ten API v3 procedural elements, a Prism Forge production, expanded FX catalog (16 types; eight assignable slots), and Workshop element geometry controls. See [element guide](docs/element-forge.md).
+
+## Final Boss Saga (V0.7.3)
+Built-in shared two-part arcade production with one-click estimated choreography for Built Different and Final Form. Standard importable scores: [Part I](packs/final-boss-part-1.cues.json), [Part II](packs/final-boss-part-2.cues.json). [Guide](docs/final-boss-saga.md).
