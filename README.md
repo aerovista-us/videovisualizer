@@ -1,4 +1,4 @@
-# EchoVerse StageDeck V0.2 — Arcade Expansion
+# EchoVerse StageDeck — V0.4 Multimedia Preview
 
 Open `index.html` locally with the `assets` directory alongside it, or serve the repository with any static HTTP server. No dependencies or accounts.
 
@@ -31,3 +31,6 @@ Renderer smoke tests exercise all arena and rig combinations through a Canvas AP
 
 ## Next development
 Sprite-sheet import, layered visual editor, custom SFX sample pads with licensing manifest, tempo offset and beat-grid editing, waveform timeline, cue tracks, isolated OBS output, MIDI mapping, and WebM/MP4 export validation. Keep recording local by default.
+
+## Multimedia production packs
+See [API v2 authoring](docs/multimedia-packs.md). StageDeck and Pack Workshop now support portable raster images, sprite strips and kinetic text; browser media acceptance is pending.

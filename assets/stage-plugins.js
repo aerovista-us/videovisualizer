@@ -1,18 +1,20 @@
 'use strict';
 const StagePlugins = (function pluginCore(){
+  const media=typeof StageMedia!=="undefined"?StageMedia:typeof require==="function"?require("./stage-media.js"):null;
   const colors=/^#[0-9a-f]{6}$/i, allowed=["gradient","stars","rain","rings","wave","bars","silhouette","text"],keys=["1","2","3","4","5","6","7","8","q","w","e","r","t","y","a","s","d","g","h","j","z","x","c","v","b","n","k","u","i","o","l","p"];
   function str(v,max){if(typeof v!=="string"||!v.trim()||v.length>max)throw Error("Invalid text");return v}
   function color(v){if(typeof v!=='string'||!colors.test(v))throw Error("Invalid color");return v}
   function num(v,min,max){if(typeof v!=="number"||!Number.isFinite(v)||v<min||v>max)throw Error("Invalid numeric setting");return v}
   function validate(x){
-    if(!x||x.apiVersion!==1||x.kind!=="stagepack")throw Error("Unsupported stage pack API");
+    if(!x||![1,2].includes(x.apiVersion)||x.kind!=="stagepack")throw Error("Unsupported stage pack API");
     if(!/^[a-z][a-z0-9-]{2,63}$/.test(x.id)||typeof x.id!=="string")throw Error("Invalid pack ID");
     if(typeof x.version!=="string"||!/^\d+\.\d+\.\d+$/.test(x.version))throw Error("Invalid pack version");
     if(!Array.isArray(x.layers)||!x.layers.length||x.layers.length>16)throw Error("Expected 1–16 layers");
     if(!Array.isArray(x.scenes)||!x.scenes.length||x.scenes.length>12)throw Error("Expected 1–12 scenes");
-    const out={kind:"stagepack",apiVersion:1,id:x.id,version:x.version,name:str(x.name,80),description:str(x.description,300),layers:x.layers.map(l=>{
-      if(!l||!allowed.includes(l.type))throw Error("Unsupported layer type");
-      return {type:l.type,color:color(l.color),opacity:num(l.opacity??1,0,1),speed:num(l.speed??1,0,4),count:num(l.count??32,1,160),text:l.type==="text"?str(l.text,100):"",scale:num(l.scale??1,.25,3)};
+    const assets=x.apiVersion===2?media.validateAssets(x.assets??[]):[];
+    const out={kind:"stagepack",apiVersion:x.apiVersion,...(x.apiVersion===2?{assets}:{}),id:x.id,version:x.version,name:str(x.name,80),description:str(x.description,300),layers:x.layers.map(l=>{
+      if(!l||!allowed.includes(l.type)&&!(x.apiVersion===2&&["image","sprite","kinetic"].includes(l.type)))throw Error("Unsupported layer type");
+      return {type:l.type,color:color(l.color),opacity:num(l.opacity??1,0,1),speed:num(l.speed??1,0,4),count:num(l.count??32,1,160),text:["text","kinetic"].includes(l.type)?str(l.text,100):"",scale:num(l.scale??1,.25,3),...(["image","sprite","kinetic"].includes(l.type)?media.layer(l,assets):{})};
     }),scenes:x.scenes.map(s=>{if(!s||Array.isArray(s.layers)&&(s.layers.length>16||new Set(s.layers).size!==s.layers.length))throw Error('Invalid scene layers');return ({name:str(s.name,80),background:color(s.background),accent:color(s.accent),caption:typeof s.caption==="string"?s.caption.slice(0,100):"",layers:Array.isArray(s.layers)?s.layers.map(i=>{if(!Number.isInteger(i)||i<0||i>=x.layers.length)throw Error("Invalid layer index");return i}):x.layers.map((_,i)=>i)})}),pads:{}};
     if(x.pads!==undefined&&(!x.pads||typeof x.pads!=="object"||Array.isArray(x.pads)))throw Error("Invalid pad map");
     for(const [key,v] of Object.entries(x.pads||{})){
@@ -30,10 +32,11 @@ const StagePlugins = (function pluginCore(){
     switch(p.action){case"pulse":state.pulseAt=t;break;case"glitch":state.glitchAt=t;break;case"caption":state.caption=p.text;state.at=t;break;case"scene":state.scene=p.index;state.hidden=[];break;case"nextScene":state.scene=(state.scene+1)%pack.scenes.length;state.hidden=[];break;case"toggleLayer":state.hidden=state.hidden.includes(p.index)?state.hidden.filter(i=>i!==p.index):[...state.hidden,p.index];break;case"clear":Object.assign(state,initial());break}return true
   }
   const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
-  function render(c,pack,state,t,energy,W=1920,H=1080,{gentle=true,title="",artist="",bass=0}={}){
+  function render(c,pack,state,t,energy,W=1920,H=1080,{gentle=true,title="",artist="",bass=0,images=new Map()}={}){
     const scene=pack.scenes[state.scene]||pack.scenes[0],pulse=clamp(1-(t-state.pulseAt)*2),glitch=clamp(1-(t-state.glitchAt)*3);
     c.save();c.fillStyle=scene.background;c.fillRect(0,0,W,H);
     for(const i of scene.layers){if(state.hidden.includes(i))continue;const l=pack.layers[i],n=Math.floor(l.count),speed=l.speed,col=l.color;const time=t*speed;c.save();c.globalAlpha=l.opacity;c.fillStyle=c.strokeStyle=col;
+      if(["image","sprite","kinetic"].includes(l.type))media.render(c,l,images.get(l.asset)?.img,t,W,H,bass);
       if(l.type==="gradient"){const g=c.createRadialGradient(W*.5,H*.45,0,W*.5,H*.45,W*.65);g.addColorStop(0,col);g.addColorStop(1,col+"00");c.fillStyle=g;c.fillRect(0,0,W,H)}
       if(l.type==="stars"||l.type==="rain"){for(let j=0;j<n;j++){const x=((j*137.51+Math.sin(j*2)*123)%W+W)%W,y=((j*89.73+time*(l.type==="rain"?450+j%5*60:18))%H+H)%H;c.globalAlpha=l.opacity*(.45+.5*Math.abs(Math.sin(j+time)));if(l.type==="rain"){c.beginPath();c.moveTo(x,y);c.lineTo(x-12*l.scale,y+50*l.scale);c.lineWidth=2;c.stroke()}else{c.beginPath();c.arc(x,y,(1+j%3)*l.scale,0,Math.PI*2);c.fill()}}}
       if(l.type==="rings"){for(let j=0;j<Math.min(n,12);j++){const radius=(90+j*42)*l.scale*(1+bass*.12+pulse*.08);c.beginPath();c.arc(W/2,H*.46,radius,time*.2+j, time*.2+j+Math.PI*1.7);c.lineWidth=2+j*.5;c.stroke()}}
