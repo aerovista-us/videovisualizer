@@ -1,4 +1,4 @@
-# EchoVerse StageDeck — V0.4 Multimedia Preview
+# EchoVerse StageDeck — V0.5 FX Preview
 
 Open `index.html` locally with the `assets` directory alongside it, or serve the repository with any static HTTP server. No dependencies or accounts.
 
@@ -34,3 +34,6 @@ Sprite-sheet import, layered visual editor, custom SFX sample pads with licensin
 
 ## Multimedia production packs
 See [API v2 authoring](docs/multimedia-packs.md). StageDeck and Pack Workshop now support portable raster images, sprite strips and kinetic text; browser media acceptance is pending.
+
+## Universal effects
+See [FX bank](docs/universal-fx.md). Eight assignable Shift+digit pads apply to every production and record parameter snapshots. Browser capture validation remains open.

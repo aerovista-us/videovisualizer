@@ -10,7 +10,7 @@ const StageDirector=(function director(){
     function remove(id){if(protectedIds.has(id))throw Error("Built-in packs cannot be removed");if(!packs.delete(id))throw Error("Unknown installed pack");return persist()}
     return {packs,protectedIds,install,remove,warning:()=>warning};
   }
-  function classify(key,pack){if(pack){const a=pack.pads[key]?.action;return ["scene","nextScene","clear"].includes(a)?"Scenes":a==="caption"?"Titles":"Effects"}return "12345678bjpv".includes(key)?"Scenes":"zxc".includes(key)?"Titles":"Effects"}
+  function classify(key,pack){if(/^fx[1-8]$/.test(key))return 'Effects';if(pack){const a=pack.pads[key]?.action;return ["scene","nextScene","clear"].includes(a)?"Scenes":a==="caption"?"Titles":"Effects"}return "12345678bjpv".includes(key)?"Scenes":"zxc".includes(key)?"Titles":"Effects"}
   function snap(t,bpm,offset,division=1){const period=60/bpm/division;return Math.max(0,offset+Math.round((t-offset)/period)*period)}
   function peaks(buffer,n=900){const out=new Float32Array(n);if(!buffer.length||!buffer.numberOfChannels)return out;for(let ch=0;ch<Math.min(buffer.numberOfChannels,8);ch++){const a=buffer.getChannelData(ch);for(let i=0;i<n;i++){const lo=Math.floor(i*a.length/n),hi=Math.min(a.length,Math.max(lo+1,Math.floor((i+1)*a.length/n)));let peak=0;const step=Math.max(1,Math.floor((hi-lo)/128));for(let j=lo;j<hi;j+=step)peak=Math.max(peak,Math.abs(a[j]));out[i]=Math.max(out[i],Math.min(1,peak))}}return out}
   function timeline(c,{w,h,duration,time,cues,pack,peaks,bpm,offset,zoom=1}){
