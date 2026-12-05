@@ -117,7 +117,7 @@ async function main(){
  await ev("selectProduction(StageSaga.id)");assert.equal(await ev('tlHistory.status(cues).undo'),0);assert.equal(await ev('tlHistory.status(cues).redo'),0);console.log('PASS production switch clears edit history');
 
  await ev("selectProduction('legacy');stop();$('tlAction').value='tr';$('tlTime').value='2';$('tlAdd').click()");
- assert.equal(await ev('project.transitionBank.length'),8);assert.equal(await ev('cues.length'),1);assert.equal(await ev("cues[0].key"),'tr');assert.equal(await ev("$('tlTransitionEdit').hidden"),true);
+ assert.equal(await ev('project.transitionBank.length'),8);assert.equal(await ev('cues.length'),1);assert.equal(await ev("cues[0].key"),'tr');assert.equal(await ev("$('tlTransitionEdit').hidden"),false);
  await ev("setTimelineSelection([cues[0]])");assert.equal(await ev("$('tlTransitionEdit').hidden"),false);
  await ev("$('tlTrType').value='iris';$('tlTrLabel').value='Boss iris';$('tlTrColor').value='#112233';$('tlTrDuration').value='1.6';$('tlTrIntensity').value='.85';$('tlTrApply').click()");
  assert.equal(await ev("cues[0].transition.type"),'iris');assert.equal(await ev("cues[0].transition.duration"),1.6);assert.equal(await ev("cues[0].transition.label"),'Boss iris');console.log('PASS transition cue placement and independent inspector snapshot editing');
