@@ -75,3 +75,6 @@ Shared API v3 production with eight cinematic stage modes, original armored rigs
 
 ## V0.7.4 Multi-cue timeline
 Marquee select across lanes, Shift/Ctrl/Cmd-click toggle selection, Select all, group drag with preview, shared snap offset and boundary clamping, group move/duplicate/delete, keyboard nudge and one-step undo. Cue snapshots and spacing preserved; no file-format changes. Native 13/13 suites and actual Chromium mouse/keyboard regression passed. Pause/disarm before editing. Main unchanged.
+
+## Local installation reconciliation (2026-12-05)
+V0.7.4 application commit `3cdf948476c33daaeb88933ba1aafb17c92cb579` was copied to the shared standalone StageDeck installation; 59/59 payload files verified, 13/13 native suites passed, full Chromium regression passed from destination. Prior V0.5.1 folder preserved. This documents the last verified install, not a fresh comparison of subsequent local edits. The development branch remains the source of truth until V1 promotion.

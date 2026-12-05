@@ -1,9 +1,9 @@
-# EchoVerse StageDeck — V0.7.2 Element Forge Preview
+# EchoVerse StageDeck — V0.7.4 Multi-Cue Timeline
 **EchoVerse Audio · An AeroVista LLC division**
 
 A local-first, keyboard-performed music-video studio. The stage is a 1920×1080 canvas; load a song, perform a visual world in time with the music, record the cues, refine the take, and capture the result. The permanent transport, sequencer and capture engine is separate from declarative production packs and reusable universal effects.
 
-**Release state:** development candidate, not production accepted. See [developer handoff](docs/HANDOFF.md), [release acceptance](docs/RELEASE-ACCEPTANCE.md) and [PR #1](https://github.com/aerovista-us/videovisualizer/pull/1).
+**Release state:** V0.7.4 development candidate; verified local installation on December 5, 2026. Main promotion remains gated on V1 acceptance. See [developer handoff](docs/HANDOFF.md), [release acceptance](docs/RELEASE-ACCEPTANCE.md) and [PR #1](https://github.com/aerovista-us/videovisualizer/pull/1).
 
 ## Start locally
 
@@ -24,7 +24,7 @@ Open http://127.0.0.1:8080/ in a current desktop Chromium browser. Python is onl
 | Asset Lab | asset-lab.html | Five original fighter rigs, four arenas, animation preview, transparent PNG/sprite export |
 | Pack Workshop | pack-workshop.html | Clone/create production, edit scenes/layers and pad actions, embedded raster/sprites, export pack |
 
-Six declarative packs are bundled: Rain Ritual, Subfrequency, Midnight Memphis, Afterglow, Neon Transit and Prism Forge. The legacy renderer contains Final Boss arcade and older Ritual/Signal themes. The five rigs, four arenas and 32 production pad positions are retained. Eight universal FX pads add Shift+1–8; unassigned production pads are disabled in declarative packs.
+Seven declarative packs are bundled: Rain Ritual, Subfrequency, Midnight Memphis, Afterglow, Neon Transit, Prism Forge and AeroVista Final Boss Saga. The legacy renderer contains Final Boss arcade and older Ritual/Signal themes. The five rigs, four arenas and 32 production pad positions are retained. Eight universal FX pads add Shift+1–8; unassigned production pads are disabled in declarative packs.
 
 ## Documentation
 
@@ -66,6 +66,7 @@ node tests/macros-capture.test.cjs
 node tests/stage-library.test.cjs
 node tests/stage-live.test.cjs
 node tests/stage-elements.test.cjs
+node tests/stage-saga.test.cjs
 ```
 These are module tests using simulated canvas/image interfaces, not real browser or recorder acceptance. There is no checked-in CI workflow yet. Do not claim production readiness from these tests alone.
 
@@ -86,3 +87,6 @@ Built-in shared two-part arcade production with one-click estimated choreography
 
 ## Multi-cue timeline (V0.7.4)
 Box-select across cue lanes, Shift-click individual events, group drag with spacing preserved, snap, nudge, group duplicate/delete and undo. See [timeline authoring](docs/timeline-authoring.md).
+
+## Local installation verification
+The V0.7.4 application payload at commit `3cdf948476c33daaeb88933ba1aafb17c92cb579` was installed into the existing shared StageDeck folder on December 5, 2026. All 59 files matched the release archive byte-for-byte; all 13 native test suites and the complete browser acceptance harness passed directly against that installation. The previous V0.5.1 installation was retained as a backup. The shared installation is a standalone static application, not a Git checkout. Subsequent local edits have not been rechecked. See [release acceptance](docs/RELEASE-ACCEPTANCE.md).
