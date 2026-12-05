@@ -40,3 +40,6 @@ Accessibility and keyboard focus, reduced-motion across all renderers, screen/ca
 
 ## Working rules for contributors
 One coherent vertical slice per change; compatibility tests; pin baseline SHA, avoid force pushes; preserve existing cues and assets, no silent data loss; evidence before completion claim. Update README, HANDOFF, formats and acceptance when contracts change. Review actual source not just previous status prose.
+
+## V0.6 candidate update
+SampleDeck and project-local cue range macros implemented; capture controller extracted with bounded chunks and cleanup. Native/real-device release gate remains open; V1 promotion is not approved until acceptance.
