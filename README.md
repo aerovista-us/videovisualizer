@@ -83,3 +83,6 @@ Ten API v3 procedural elements, a Prism Forge production, expanded FX catalog (1
 
 ## Final Boss Saga (V0.7.3)
 Built-in shared two-part arcade production with one-click estimated choreography for Built Different and Final Form. Standard importable scores: [Part I](packs/final-boss-part-1.cues.json), [Part II](packs/final-boss-part-2.cues.json). [Guide](docs/final-boss-saga.md).
+
+## Multi-cue timeline (V0.7.4)
+Box-select across cue lanes, Shift-click individual events, group drag with spacing preserved, snap, nudge, group duplicate/delete and undo. See [timeline authoring](docs/timeline-authoring.md).

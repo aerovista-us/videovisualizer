@@ -8,6 +8,10 @@ const StageTimeline=(function timelineCore(){
  function upper(cues,t){let a=0,b=cues.length;while(a<b){const m=(a+b)>>>1;if(cues[m].time<=t)a=m+1;else b=m}return a}
  function add(cues,items){if(cues.length+items.length>limit)throw Error("Cue limit reached (10,000)");return [...cues,...items].sort((a,b)=>a.time-b.time)}
  function replace(cues,old,next){if(!cues.includes(old))throw Error("Select an existing cue");return cues.map(c=>c===old?next:c).sort((a,b)=>a.time-b.time)}
- return {time,series,mapX,hit,upper,add,replace,limit};
+ function marquee(view,a,b){const x0=Math.min(a.x,b.x),x1=Math.max(a.x,b.x),y0=Math.min(a.y,b.y),y1=Math.max(a.y,b.y);return [...new Set((view?.markers||[]).filter(m=>m.x>=x0&&m.x<=x1&&m.y+29>=y0&&m.y<=y1).map(m=>m.cue))]}
+ function group(cues,selection){const set=new Set(selection),existing=new Set(cues);if(!set.size||[...set].some(c=>!existing.has(c)))throw Error("Select existing cues");return cues.filter(c=>set.has(c))}
+ function offset(items,delta,duration,snap=null,anchor=items[0]){if(!items.length||!Number.isFinite(delta)||!Number.isFinite(duration)||duration<0||!items.includes(anchor))throw Error("Invalid group move");const lo=Math.min(...items.map(c=>c.time)),hi=Math.max(...items.map(c=>c.time)),end=Math.min(duration,86400);if(hi-lo>end)throw Error("Selection is longer than song");const desired=snap?snap(anchor.time+delta)-anchor.time:delta;if(!Number.isFinite(desired))throw Error("Invalid group offset");return Math.max(-lo,Math.min(end-hi,Math.round(desired*1000)/1000))}
+ function move(cues,selection,delta,duration,duplicate=false){const items=group(cues,selection),shift=offset(items,delta,duration);if(!duplicate&&shift===0)return{cues,selection:items,delta:0};const end=Math.min(duration,86400),mapping=new Map(items.map(c=>[c,{...c,time:Math.max(0,Math.min(end,Math.round((c.time+shift)*1e9)/1e9))}]));const moved=items.map(c=>mapping.get(c));const next=duplicate?add(cues,moved):cues.map(c=>mapping.get(c)||c).sort((a,b)=>a.time-b.time);return{cues:next,selection:moved,delta:shift}}
+ return {time,series,mapX,hit,upper,add,replace,marquee,group,offset,move,limit};
 })();
 if(typeof module!=='undefined')module.exports=StageTimeline;
