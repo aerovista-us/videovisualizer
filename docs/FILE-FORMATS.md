@@ -79,3 +79,6 @@ Time seconds, finite [0,86400]; maximum 10,000 entries, sorted on import. FX key
 | Canvas | 1920×1080, requested capture 30 fps |
 
 Limits are implementation bounds, not proof of safe browser memory use. No binary archive validation yet. Browser storage may be session-only; export pack/project to durable storage. No cross-device sync.
+
+## V0.6 sample increment
+Project exports v3 (reads v1–v3), cue exports v4 (reads older matching formats). Sample assets embedded once per project/cue envelope, slots and cue snapshots reference immutable asset IDs. See [SampleDeck](sampledeck.md) for details. These supersede earlier write-version tables.
