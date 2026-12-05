@@ -2,7 +2,7 @@
 const StagePlugins = (function pluginCore(){
   const colors=/^#[0-9a-f]{6}$/i, allowed=["gradient","stars","rain","rings","wave","bars","silhouette","text"],keys=["1","2","3","4","5","6","7","8","q","w","e","r","t","y","a","s","d","g","h","j","z","x","c","v","b","n","k","u","i","o","l","p"];
   function str(v,max){if(typeof v!=="string"||!v.trim()||v.length>max)throw Error("Invalid text");return v}
-  function color(v){if(!colors.test(v))throw Error("Invalid color");return v}
+  function color(v){if(typeof v!=='string'||!colors.test(v))throw Error("Invalid color");return v}
   function num(v,min,max){if(typeof v!=="number"||!Number.isFinite(v)||v<min||v>max)throw Error("Invalid numeric setting");return v}
   function validate(x){
     if(!x||x.apiVersion!==1||x.kind!=="stagepack")throw Error("Unsupported stage pack API");
@@ -13,7 +13,7 @@ const StagePlugins = (function pluginCore(){
     const out={kind:"stagepack",apiVersion:1,id:x.id,version:x.version,name:str(x.name,80),description:str(x.description,300),layers:x.layers.map(l=>{
       if(!l||!allowed.includes(l.type))throw Error("Unsupported layer type");
       return {type:l.type,color:color(l.color),opacity:num(l.opacity??1,0,1),speed:num(l.speed??1,0,4),count:num(l.count??32,1,160),text:l.type==="text"?str(l.text,100):"",scale:num(l.scale??1,.25,3)};
-    }),scenes:x.scenes.map(s=>({name:str(s.name,80),background:color(s.background),accent:color(s.accent),caption:typeof s.caption==="string"?s.caption.slice(0,100):"",layers:Array.isArray(s.layers)?s.layers.map(i=>{if(!Number.isInteger(i)||i<0||i>=x.layers.length)throw Error("Invalid layer index");return i}):x.layers.map((_,i)=>i)})),pads:{}};
+    }),scenes:x.scenes.map(s=>{if(!s||Array.isArray(s.layers)&&(s.layers.length>16||new Set(s.layers).size!==s.layers.length))throw Error('Invalid scene layers');return ({name:str(s.name,80),background:color(s.background),accent:color(s.accent),caption:typeof s.caption==="string"?s.caption.slice(0,100):"",layers:Array.isArray(s.layers)?s.layers.map(i=>{if(!Number.isInteger(i)||i<0||i>=x.layers.length)throw Error("Invalid layer index");return i}):x.layers.map((_,i)=>i)})}),pads:{}};
     if(x.pads!==undefined&&(!x.pads||typeof x.pads!=="object"||Array.isArray(x.pads)))throw Error("Invalid pad map");
     for(const [key,v] of Object.entries(x.pads||{})){
       if(!keys.includes(key)||!v)throw Error("Unsupported pad key");
