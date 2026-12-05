@@ -90,3 +90,6 @@ Project v3 also includes `macros`, up to 32 named groups, each scoped to pack ID
 
 ## V0.7.2 production API v3
 API v3 preserves v2 media contracts and adds tunnel, laser, grid, orbital, equalizer, nebula, shards, frame, spectrum and glyphs. New fields: accent hex color, x/y -1..2, width/height .05..3, rotation ±360, detail 0..1, reactivity 0..2, motion none/drift/pulse/spin, blend source-over/screen/multiply/lighter. Existing layer limits and pack validation remain. FX definitions now accept shockwave, flare, confetti, scan, impact and focus in addition to the original ten. Project v3/cue v4 envelopes unchanged. Earlier applications reject new types; current version accepts older formats. See [Element Forge](element-forge.md).
+
+## V0.7.3 saga layer and event extensions
+API v3 additionally accepts `type: saga`, mode boot/round1/round2/critical/reboot/final/victory/over. Saga pad action `saga` requires an enumerated event and a saga layer in the pack; scene selection resets saga state; actions reconstruct deterministically. Existing v4 cue envelope unchanged. Optional timing metadata in shipped scores is advisory (estimated, bpm, bars, referenceSeconds, scaledSeconds, title, sections); standard cue import reads cues and ignores advisory metadata. No external executable assets or media added. See [saga guide](final-boss-saga.md).

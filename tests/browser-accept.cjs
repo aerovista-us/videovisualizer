@@ -63,6 +63,22 @@ async function main(){
  await ev("document.getElementById('cloneLayer').click()");assert.equal(await ev('pack.layers.length'),numLayers+1);assert.equal(await ev('pack.layers[layerIndex].x'),.35);
  await ev("document.getElementById('addKinetic').click()");assert.equal(await ev('pack.apiVersion'),3);console.log('PASS Workshop add/transform/duplicate and mixed-media compatibility');
  await ev("document.getElementById('export').click()");await sleep(400);assert.ok(fs.readdirSync(downloads).some(x=>x.endsWith('.stagepack.json')));console.log('PASS API v3 pack export');
+ // Final Boss Saga: both built-in scores, actual import, deterministic scene reconstruction and recording.
+ await call('Page.navigate',{url:origin+'/index.html'});await wait("typeof localLibrary!=='undefined' && !!localLibrary");
+ await ev("window.confirm=()=>true;selectProduction(StageSaga.id);$('sagaPart').value='1';$('sagaLoad').click()");
+ assert.equal(await ev('cues.length'),101);assert.equal(await ev('project.title'),'FINAL BOSS — BUILT DIFFERENT');assert.equal(await ev("$('sagaTools').hidden"),false);
+ await ev("reconstruct(170)");assert.equal(await ev("packState.scene"),3);assert.equal(await ev('packState.saga.hp'),8);console.log('PASS Part I score and critical health cliffhanger');
+ await ev("$('sagaPart').value='2';$('sagaLoad').click()");assert.equal(await ev('cues.length'),111);
+ await ev("reconstruct(15.2)");assert.equal(await ev('packState.saga.mask'),127);await ev("reconstruct(21)");assert.equal(await ev('packState.scene'),5);assert.equal(await ev('packState.saga.form'),true);
+ await ev("reconstruct(145)");assert.equal(await ev('packState.saga.enemy'),0);await ev("reconstruct(151)");assert.equal(await ev('packState.scene'),6);console.log('PASS Part II reboot, transformation, knockout and victory');
+ const sagaHashes=[];
+ for(const key of ['1','2','3','y','b','4','8','v']){await ev("trigger('"+key+"')");await sleep(100);const png=await ev("canvas.toDataURL('image/png').split(',')[1]");const buffer=Buffer.from(png,'base64');fs.writeFileSync(path.join(work,'saga-'+key+'.png'),buffer);sagaHashes.push(require('node:crypto').createHash('sha256').update(buffer).digest('hex'))}assert.equal(new Set(sagaHashes).size,8);console.log('PASS eight distinct saga canvas scenes');
+ await ev("stop();$('sagaExport').click()");await sleep(350);assert.ok(fs.readdirSync(downloads).includes('final-boss-part-2.cues.json'));
+ const raw=fs.readFileSync(path.join(root,'packs','final-boss-part-1.cues.json'),'utf8');
+ await ev("document.getElementById('importCues').onchange({target:{files:[new File(["+JSON.stringify(raw)+"],'part1.json',{type:'application/json'})],value:''}})");await wait('cues.length===101');console.log('PASS standard v4 cue import and export');
+ await ev("stop();$('auto').checked=false;$('liveRecord').click();togglePlay()");await wait("playing && pos()>.2");await call('Input.dispatchKeyEvent',{type:'keyDown',key:'a',code:'KeyA',windowsVirtualKeyCode:65});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'a',code:'KeyA',windowsVirtualKeyCode:65});await wait('cues.length===102');assert.equal(await ev('packState.saga.event'),'nexus');await ev('stop()');console.log('PASS live-recorded division power');
+ await call('Page.navigate',{url:origin+'/pack-workshop.html'});await wait("typeof pack!=='undefined' && !!pack");
+ await ev("window.confirm=()=>true;document.getElementById('template').value=StageSaga.id;document.getElementById('clone').click()");assert.equal(await ev('pack.layers[0].type'),'saga');assert.equal(await ev('pack.pads.a.event'),'nexus');console.log('PASS Workshop cloned saga pack');
  for(const p of ['asset-lab.html','pack-workshop.html']){await call('Page.navigate',{url:origin+'/'+p});await wait('document.readyState==="complete"');await sleep(500);assert.equal(await ev('document.querySelectorAll("canvas").length>0'),true);console.log('PASS '+p+' loaded')}
  assert.deepEqual(errors,[]);console.log('PASS zero uncaught browser exceptions');console.log('ALL BROWSER LIBRARY CHECKS PASSED');
 }

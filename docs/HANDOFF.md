@@ -69,3 +69,6 @@ Dedicated Record effects controls near Play, timeline and sequencer; Shift+R tog
 
 ## V0.7.2 Element Forge
 Ten new procedural element types with transform/animation/blend controls, built-in Prism Forge production (three scenes), six additional universal FX types, and Workshop add/duplicate/geometry authoring. API v3 extends v2; v1/v2 packs remain compatible. Twelve native test suites and real Chromium element/FX/Workshop regression passed. See [element guide](element-forge.md) and release acceptance. Main unchanged.
+
+## V0.7.3 Final Boss Saga
+Shared API v3 production with eight cinematic stage modes, original armored rigs, seven division powers and arena treatments. Built Different (101 cues), Final Form (111 cues), one-click score load, duration-fit option and standard v4 cue files. Scores use an estimated 112-bar/144 BPM reference (186.667 seconds each), not measured lyrics. All 13 Node suites and real Chromium saga regression passed. Main unchanged. See [Final Boss Saga](final-boss-saga.md).

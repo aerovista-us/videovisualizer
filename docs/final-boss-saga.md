@@ -9,3 +9,6 @@ Select Final Boss Saga from Production. Load the corresponding song. Pause and f
 
 ## Limitations
 Division characters are variations of an original procedural armored rig, not independent hand-drawn sprite sheets. This is a planned choreography, not an audio-derived match. Real song timing, Windows/OBS and long-duration capture remain open. No video layer support added.
+
+## Evidence
+13 native suites passed. Chromium validated both built-in score loaders, critical health, reboot, final form, knockout/victory, all eight distinct scene renders, standard v4 import/export, live division recording, and Workshop clone. Prior browser acceptance also passed. Full-length duration-fit and lyric alignment remain unverified against real songs. See [release acceptance](RELEASE-ACCEPTANCE.md).
