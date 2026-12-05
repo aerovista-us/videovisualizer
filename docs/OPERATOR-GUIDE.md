@@ -89,3 +89,6 @@ Use dated take versions; do not overwrite the only copy. Store media and source 
 | Lost Workshop draft | Only previously exported files can be recovered; no automatic draft storage |
 
 No finished master audio or commercial game effects are included. Keep samples/artwork rights records when later adding your own media.
+
+## Direct timeline authoring
+See [timeline authoring](timeline-authoring.md) for click-to-place, repeat on beat, selection, dragging and per-cue FX editing. Pause and disarm, add scheduled cues, then Reset and Play with Auto-play cues enabled.

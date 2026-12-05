@@ -1,4 +1,4 @@
-# EchoVerse StageDeck — V0.5 FX Preview
+# EchoVerse StageDeck — V0.5.1 Timeline Authoring Preview
 **EchoVerse Audio · An AeroVista LLC division**
 
 A local-first, keyboard-performed music-video studio. The stage is a 1920×1080 canvas; load a song, perform a visual world in time with the music, record the cues, refine the take, and capture the result. The permanent transport, sequencer and capture engine is separate from declarative production packs and reusable universal effects.
@@ -42,6 +42,9 @@ Five declarative packs are bundled: Rain Ritual, Subfrequency, Midnight Memphis,
 | [Workshop](docs/pack-workshop.md) | No-code pack authoring |
 | [FX](docs/universal-fx.md) | Reusable FX bank |
 
+## Timeline authoring
+Choose a production action or FX slot, add at an exact time/playhead, or click Place on timeline. Repeat on a beat interval, select/drag markers, edit individual FX and undo an edit. See [timeline authoring](docs/timeline-authoring.md).
+
 ## Tests
 Node.js is only needed for developer tests (use Node 22 LTS-compatible tooling). Run from the repository root:
 ```sh
@@ -51,6 +54,7 @@ node tests/stage-plugins.test.cjs
 node tests/stage-media.test.cjs
 node tests/multimedia-demo.test.cjs
 node tests/stage-fx.test.cjs
+node tests/stage-timeline.test.cjs
 ```
 These are module tests using simulated canvas/image interfaces, not real browser or recorder acceptance. There is no checked-in CI workflow yet. Do not claim production readiness from these tests alone.
 
