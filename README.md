@@ -1,9 +1,9 @@
-# EchoVerse StageDeck — V0.7.5 Director Precision
+# EchoVerse StageDeck — V0.8.0 Transition Director
 **EchoVerse Audio · An AeroVista LLC division**
 
 A local-first, keyboard-performed music-video studio. The stage is a 1920×1080 canvas; load a song, perform a visual world in time with the music, record the cues, refine the take, and capture the result. The permanent transport, sequencer and capture engine is separate from declarative production packs and reusable universal effects.
 
-**Release state:** V0.7.5 Director Precision development candidate; native and browser regression passed December 5, 2026. Main promotion remains gated on V1 acceptance. See [developer handoff](docs/HANDOFF.md), [release acceptance](docs/RELEASE-ACCEPTANCE.md) and [PR #1](https://github.com/aerovista-us/videovisualizer/pull/1).
+**Release state:** V0.8.0 Transition Director development candidate. Eight reusable transition presets, first-class transition cues, timeline lane, and project/cue format upgrades are implemented. Native acceptance is passing; full browser acceptance is pending. Main promotion remains gated on V1 acceptance. See [developer handoff](docs/HANDOFF.md), [release acceptance](docs/RELEASE-ACCEPTANCE.md) and [PR #1](https://github.com/aerovista-us/videovisualizer/pull/1).
 
 ## Start locally
 
@@ -93,3 +93,6 @@ The V0.7.4 application payload at commit `3cdf948476c33daaeb88933ba1aafb17c92cb5
 
 ## Director Precision (V0.7.5)
 Independent timeline panning, zoom up to 64×, follow playhead toggle, fit song, Ctrl/Cmd+wheel zoom around pointer, Shift+wheel pan, 40-step session cue undo/redo, and proportional section retiming. FX/sample durations remain unchanged. History is cleared on live recording, song/pack/project replacement and cue import; retained history protects referenced sample assets. See [timeline authoring](docs/timeline-authoring.md).
+
+## V0.8.0 — Transition Director
+Eight editable, project-scoped presets: fade, four directional wipes, iris, signal glitch and flash. Add a transition as a first-class cue, preview it immediately, edit its snapshot in the timeline inspector, and preserve it in macros, cue exports and full project bundles. Transition cues replay and reconstruct during seek; a sixth timeline lane visualizes their duration. Project envelope v4 and cue export v5 are backward-readable by this build for older formats. Transition overlays mask a scene cut; true two-source crossfades and independent Preview/Program renderers are deliberately not claimed yet. See [transition authoring](docs/timeline-authoring.md).

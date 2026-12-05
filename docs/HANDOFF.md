@@ -81,3 +81,6 @@ V0.7.4 application commit `3cdf948476c33daaeb88933ba1aafb17c92cb579` was copied 
 
 ## V0.7.5 Director Precision
 64× zoom, independent panning, fit and follow controls, modifier-wheel navigation, 40-step cue history with redo, proportional section retiming, history-aware sample retention, and whole-group selection after repeat/macro insertion. No schema changes. All 13 native suites and full isolated Chromium regression passed. Manual edits remain paused/disarmed. History is session-only and reset by song/production/project changes, cue import or live take edits. See timeline-authoring.md. V1 gate unchanged.
+
+## V0.8.0 Transition Director — current candidate
+Candidate branch adds `assets/stage-transitions.js`: eight validated project-scoped presets, deterministic song-time overlay renderer, preview and playhead scheduling, first-class transition cue snapshots, inspector editing, macro compatibility, seek reconstruction and a sixth timeline lane. Project envelope is v4; cue export is v5. StageLibrary accepts project v4 while retaining v1–v3. The overlay masks a hard scene cut; it is not a true two-source crossfade. Independent Preview/Program remains V0.8.1. Native tests currently pass; browser acceptance must be run before shared-folder promotion. PR #1 remains draft and main unchanged.

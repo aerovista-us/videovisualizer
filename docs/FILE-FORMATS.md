@@ -1,17 +1,17 @@
-# File formats and compatibility (V0.5)
+# File formats and compatibility (V0.8.0)
 
 All files are JSON today. .stagepack/.stagefx/.stageproject are conceptual families; actual downloads end in .json. No ZIP loader or executable plugin SDK. Examples in packs/ are canonical working fixtures.
 
 ## Compatibility matrix
 | Family | Write | Read | Scope |
 |---|---|---|---|
-| Project | version 2 | 1,2 | Entire configuration, embedded pack, FX bank, artwork, cue list; no song |
-| Cue export | version 3 | matching v3, matching pack v2; legacy arrays in legacy mode | Production ID/version and timestamps |
+| Project | version 4 | 1–4 | Entire configuration, embedded pack, FX bank, transition preset bank, artwork, cue list; no song |
+| Cue export | version 5 | 3–5, matching pack v2; legacy arrays in legacy mode | Production ID/version, timestamps, sample assets and transition snapshots |
 | Production pack | API 1 or 2 | 1,2 | Portable scene/asset manifest |
 | FX bank | API 1 | 1 | Exactly eight live effect slot definitions |
 | Asset Lab manifest | renderer version metadata | Manual import | Sprite geometry, facing, sampled times; not itself a production pack |
 
-Older StageDeck builds cannot read project v2 or cue v3. Export copies before upgrading. Do not downgrade by renaming files. Saved projects must be opened with matching audio selected manually.
+Older StageDeck builds cannot read project v4 or cue v5. Export copies before upgrading; do not downgrade by renaming files. Project v4 adds the eight-entry transition preset bank. Cue v5 adds first-class transition events. This build continues to read project v1–v3 and cue v3–v4. Saved projects must be opened with matching audio selected manually.
 
 ## Production pack
 ```json
@@ -93,3 +93,12 @@ API v3 preserves v2 media contracts and adds tunnel, laser, grid, orbital, equal
 
 ## V0.7.3 saga layer and event extensions
 API v3 additionally accepts `type: saga`, mode boot/round1/round2/critical/reboot/final/victory/over. Saga pad action `saga` requires an enumerated event and a saga layer in the pack; scene selection resets saga state; actions reconstruct deterministically. Existing v4 cue envelope unchanged. Optional timing metadata in shipped scores is advisory (estimated, bpm, bars, referenceSeconds, scaledSeconds, title, sections); standard cue import reads cues and ignores advisory metadata. No external executable assets or media added. See [saga guide](final-boss-saga.md).
+
+## Transition presets and cue v5
+The project object stores `transitionBank`, exactly eight validated entries. Each entry is `{type,label,color,duration,intensity}`. Types: `fade`, `wipe-left`, `wipe-right`, `wipe-up`, `wipe-down`, `iris`, `glitch`, `flash`. Labels are 1–48 characters, colors are six-digit hex, duration is 0.15–6 seconds, and intensity is 0.05–1. A cue snapshots the chosen preset so later preset edits do not change existing choreography:
+
+```json
+{"time":24.5,"key":"tr","transition":{"type":"wipe-left","label":"Cyan wipe","color":"#64e4f5","duration":0.9,"intensity":1},"seed":12}
+```
+
+The transition renderer uses song-time progress, so playback and seeking reconstruct the same overlay. Cue macros retain transition snapshots. Transition presets can be imported/exported independently as `{version:1,presets:[...]}`. The overlay masks an underlying scene cut; this is not a dual-source dissolve or a true crossfade. No external URLs or executable content are accepted.

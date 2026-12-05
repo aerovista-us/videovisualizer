@@ -115,6 +115,26 @@ async function main(){
  assert.equal(await ev("$('tlFollow').checked"),false);const navStart=await ev('tlView.start');assert.ok(navStart>100);assert.equal(await ev('pos()'),0);
  await ev("$('tlPageBack').click()");assert.ok(await ev('tlView.start')<navStart);assert.equal(await ev('pos()'),0);await ev("$('tlFit').click()");assert.equal(await ev('tlView.start'),0);assert.equal(await ev('tlView.span'),220);assert.equal(await ev("$('tlFollow').checked"),true);console.log('PASS independent timeline pan, zoom, follow and fit');
  await ev("selectProduction(StageSaga.id)");assert.equal(await ev('tlHistory.status(cues).undo'),0);assert.equal(await ev('tlHistory.status(cues).redo'),0);console.log('PASS production switch clears edit history');
+
+ await ev("selectProduction('legacy');stop();$('tlAction').value='tr';$('tlTime').value='2';$('tlAdd').click()");
+ assert.equal(await ev('project.transitionBank.length'),8);assert.equal(await ev('cues.length'),1);assert.equal(await ev("cues[0].key"),'tr');assert.equal(await ev("$('tlTransitionEdit').hidden"),true);
+ await ev("setTimelineSelection([cues[0]])");assert.equal(await ev("$('tlTransitionEdit').hidden"),false);
+ await ev("$('tlTrType').value='iris';$('tlTrLabel').value='Boss iris';$('tlTrColor').value='#112233';$('tlTrDuration').value='1.6';$('tlTrIntensity').value='.85';$('tlTrApply').click()");
+ assert.equal(await ev("cues[0].transition.type"),'iris');assert.equal(await ev("cues[0].transition.duration"),1.6);assert.equal(await ev("cues[0].transition.label"),'Boss iris');console.log('PASS transition cue placement and independent inspector snapshot editing');
+ await ev("$('trSlot').value='5';$('trSlot').dispatchEvent(new Event('change'));$('tlTime').value='4';$('tlAdd').click()");
+ assert.equal(await ev("cues.filter(c=>c.key==='tr').length"),2);assert.equal(await ev("cues[1].transition.type"),'iris');
+ await ev("updateTimeline(performance.now(),pos())");assert.equal(await ev("tlView.markers.find(m=>m.cue===cues[0]).y"),157);console.log('PASS dedicated transition timeline lane and duration markers');
+ await ev("reconstruct(2.4)");assert.equal(await ev('transitionEvents.length'),1);assert.ok(Math.abs(await ev("StageTransitions.progress(transitionEvents[0],2.4)")-.25)<1e-6);
+ await ev("reconstruct(4.5)");assert.equal(await ev('transitionEvents.length'),1);assert.equal(await ev("transitionEvents[0].time"),4);console.log('PASS transition playback state reconstructs correctly on seek');
+ assert.equal(await ev("StageMacros.create('Transition macro',2,3,cues,project.pack,validCues).events[0].key"),'tr');
+ assert.equal(await ev("snapshot().version"),4);assert.equal(await ev("StageLibrary.payload(snapshot()).size>0"),true);
+ assert.equal(await ev("validCues([{time:1,key:'tr',transition:{type:'iris',duration:1}}]).length"),1);
+ assert.equal(await ev("(()=>{try{validCues([{time:1,key:'tr',transition:{type:'bogus'}}]);return false}catch{return true}})()"),true);console.log('PASS project v4, cue v5 validation and transition macro preservation');
+ const fade=await ev("(()=>{const c=document.createElement('canvas');c.width=100;c.height=50;const x=c.getContext('2d');x.fillStyle='#ff0000';x.fillRect(0,0,100,50);const e={time:0,seed:1,transition:StageTransitions.validate({type:'fade',color:'#000000',duration:1,intensity:1})};StageTransitions.render(x,100,50,[e],.5);return Array.from(x.getImageData(50,25,1,1).data)})()");
+ assert.ok(fade[0]>90&&fade[0]<180);const wipe=await ev("(()=>{const c=document.createElement('canvas');c.width=100;c.height=50;const x=c.getContext('2d');x.fillStyle='#ff0000';x.fillRect(0,0,100,50);StageTransitions.render(x,100,50,[{time:0,seed:2,transition:StageTransitions.validate({type:'wipe-left',color:'#00ffff',duration:1,intensity:1})}],.5);return [Array.from(x.getImageData(25,25,1,1).data),Array.from(x.getImageData(75,25,1,1).data)]})()");
+ assert.ok(wipe[1][1]>wipe[0][1]);console.log('PASS real canvas fade and directional wipe pixel rendering');
+ await ev("restoreProject({version:3,project:{title:'Legacy project'},cues:[]}).then(()=>true)");assert.equal(await ev('project.transitionBank.length'),8);assert.equal(await ev('snapshot().version'),4);console.log('PASS legacy project v3 migrates with default transition presets');
+
  for(const p of ['asset-lab.html','pack-workshop.html']){await call('Page.navigate',{url:origin+'/'+p});await wait('document.readyState==="complete"');await sleep(500);assert.equal(await ev('document.querySelectorAll("canvas").length>0'),true);console.log('PASS '+p+' loaded')}
  assert.deepEqual(errors,[]);console.log('PASS zero uncaught browser exceptions');console.log('ALL BROWSER LIBRARY CHECKS PASSED');
 }
