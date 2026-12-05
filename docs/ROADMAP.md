@@ -6,7 +6,7 @@ This roadmap reflects the current source and acceptance evidence. Candidate comp
 |---|---|---|
 | V0.6 | SampleDeck, shared Web Audio mix, sample cue snapshots | Implemented; native/browser evidence retained |
 | V0.7 | IndexedDB projects, song preservation, bundles, recovery, timeline precision | Implemented; 13 native suites and full Chromium regression passed |
-| V0.8.0 | Transition Director, eight project-scoped presets, transition cue snapshots and sixth timeline lane | Implemented candidate; native tests pass, browser acceptance in progress |
+| V0.8.0 | Transition Director, eight project-scoped presets, transition cue snapshots and sixth timeline lane | Implemented candidate; 14 native suites and full Chromium regression passed |
 | V0.8.1 | Independent Preview and Program renderers, true dual-source crossfades | Next engineering slice |
 | V0.8.2 | Video layers and local video loops with bounded decode/memory lifecycle | Proposed |
 | V0.9 | Timed lyrics, beat analysis/assistance, automation and reusable scene choreography | Proposed |

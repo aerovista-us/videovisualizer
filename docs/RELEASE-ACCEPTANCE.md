@@ -99,3 +99,14 @@ Installed exact application commit `3cdf948476c33daaeb88933ba1aafb17c92cb579` in
 
 ## V0.7.5 Director Precision acceptance — December 5, 2026
 Candidate `90d0527c23b8a38b1efa38a84eb269b4a08dace7` on NXCore: 13/13 native suites passed after correcting sample retention fixture; actual isolated Chromium full regression passed in 26.01s (exit 0, evidence `/tmp/stagedeck-browser-lMe3pz`). Section retime moved selected cues 20/30/40s to 50/55/60s without altering FX duration or unrelated cue; multi-step undo/redo, redo invalidation on new edit, manual panning without changing playhead, follow/fit, production switch clears history all passed. Prior library, recovery, samples, live recording, saga, Element Forge, multi-cue mouse tests and short 1080p VP9/Opus capture (1,146,865 bytes) passed; zero uncaught browser exceptions. Added checks retained in tests/browser-accept.cjs. Keyboard/wheel navigation and max-depth history not independently exercised with actual browser gestures; Windows localhost refresh and long-take/real-song acceptance remain separate. No V1 promotion.
+
+## V0.8.0 Transition Director — acceptance record, December 5, 2026
+**Candidate:** `94b33ebc40082f49a6f23c9a9db9cdf166e75cfd` on `feature/stagedeck-v02-arcade-expansion`.
+
+- **Native:** all 14 `tests/*.test.cjs` suites passed under Node 22.21.0, including eight transition presets, validation bounds, timing, event reconstruction, easing and renderer geometry.
+- **Browser:** `tests/browser-accept.cjs` passed in isolated Chromium, 26.82 seconds, exit code 0. Actual UI tests verified preset bank, first-class transition cue placement, per-cue snapshot editing, dedicated timeline lane, seek reconstruction, macro retention, project v4/cue v5, and legacy project v3 migration. Canvas pixel tests verified fade and directional wipe rendering. Existing library, IndexedDB, recovery, song, bundle, audio sample, live take, capture, pack, saga, marquee/group drag, timeline retime, undo/redo and pan/zoom regression remained green.
+- **Capture:** actual 1920×1080 VP9 video + Opus audio stream; 1,335,288-byte browser acceptance artifact.
+- **Runtime:** zero uncaught browser exceptions; Asset Lab and Pack Workshop loaded.
+- **Evidence:** `/tmp/stagedeck-browser-KE4w1P` on NXCore.
+
+**Decision:** V0.8.0 feature acceptance PASS as a development candidate. This does not authorize main promotion or V1 release. Transitions are deterministic color/shape overlays that mask a scene cut; dual-source crossfades and independent Preview/Program renderers remain V0.8.1. Windows localhost tab and long real-song rehearsal remain separate operator checks.
