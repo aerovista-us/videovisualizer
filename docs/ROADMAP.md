@@ -43,3 +43,6 @@ One coherent vertical slice per change; compatibility tests; pin baseline SHA, a
 
 ## V0.6 candidate update
 SampleDeck and project-local cue range macros implemented; capture controller extracted with bounded chunks and cleanup. Native/real-device release gate remains open; V1 promotion is not approved until acceptance.
+
+## V0.7 candidate update
+IndexedDB named projects/song blobs, explicit save/open/delete/copy, optimistic revision checks, idle recovery and portable full bundles implemented. Shared media catalog across unrelated projects and stable semantic action IDs remain pending. Do not promote before real-device acceptance.

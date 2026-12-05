@@ -1,4 +1,4 @@
-# EchoVerse StageDeck — V0.6 SampleDeck Preview
+# EchoVerse StageDeck — V0.7 Production Library Preview
 **EchoVerse Audio · An AeroVista LLC division**
 
 A local-first, keyboard-performed music-video studio. The stage is a 1920×1080 canvas; load a song, perform a visual world in time with the music, record the cues, refine the take, and capture the result. The permanent transport, sequencer and capture engine is separate from declarative production packs and reusable universal effects.
@@ -48,6 +48,9 @@ Choose a production action or FX slot, add at an exact time/playhead, or click P
 ## SampleDeck
 See [SampleDeck](docs/sampledeck.md) for local sample import, trims, timeline scheduling, reusable cue-range macros, capture lifecycle and format migration.
 
+## Production library
+Save named productions with songs and all embedded project assets, restore a separate recovery checkpoint, or export a portable full bundle. See [production library](docs/production-library.md).
+
 ## Tests
 Node.js is only needed for developer tests (use Node 22 LTS-compatible tooling). Run from the repository root:
 ```sh
@@ -60,6 +63,7 @@ node tests/stage-fx.test.cjs
 node tests/stage-timeline.test.cjs
 node tests/stage-samples.test.cjs
 node tests/macros-capture.test.cjs
+node tests/stage-library.test.cjs
 ```
 These are module tests using simulated canvas/image interfaces, not real browser or recorder acceptance. There is no checked-in CI workflow yet. Do not claim production readiness from these tests alone.
 
