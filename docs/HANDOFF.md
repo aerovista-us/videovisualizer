@@ -72,3 +72,6 @@ Ten new procedural element types with transform/animation/blend controls, built-
 
 ## V0.7.3 Final Boss Saga
 Shared API v3 production with eight cinematic stage modes, original armored rigs, seven division powers and arena treatments. Built Different (101 cues), Final Form (111 cues), one-click score load, duration-fit option and standard v4 cue files. Scores use an estimated 112-bar/144 BPM reference (186.667 seconds each), not measured lyrics. All 13 Node suites and real Chromium saga regression passed. Main unchanged. See [Final Boss Saga](final-boss-saga.md).
+
+## V0.7.4 Multi-cue timeline
+Marquee select across lanes, Shift/Ctrl/Cmd-click toggle selection, Select all, group drag with preview, shared snap offset and boundary clamping, group move/duplicate/delete, keyboard nudge and one-step undo. Cue snapshots and spacing preserved; no file-format changes. Native 13/13 suites and actual Chromium mouse/keyboard regression passed. Pause/disarm before editing. Main unchanged.

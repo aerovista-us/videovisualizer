@@ -79,6 +79,30 @@ async function main(){
  await ev("stop();$('auto').checked=false;$('liveRecord').click();togglePlay()");await wait("playing && pos()>.2");await call('Input.dispatchKeyEvent',{type:'keyDown',key:'a',code:'KeyA',windowsVirtualKeyCode:65});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'a',code:'KeyA',windowsVirtualKeyCode:65});await wait('cues.length===102');assert.equal(await ev('packState.saga.event'),'nexus');await ev('stop()');console.log('PASS live-recorded division power');
  await call('Page.navigate',{url:origin+'/pack-workshop.html'});await wait("typeof pack!=='undefined' && !!pack");
  await ev("window.confirm=()=>true;document.getElementById('template').value=StageSaga.id;document.getElementById('clone').click()");assert.equal(await ev('pack.layers[0].type'),'saga');assert.equal(await ev('pack.pads.a.event'),'nexus');console.log('PASS Workshop cloned saga pack');
+ // Actual mouse marquee and group dragging across multiple lanes.
+ await call('Page.navigate',{url:origin+'/index.html'});await wait("typeof localLibrary!=='undefined' && !!localLibrary");
+ await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+ await ev("window.confirm=()=>true;stop();$('tlSnap').checked=false;commitTimeline([{time:20,key:'2'},{time:30,key:'fx1',fx:StageFX.validate({type:'shockwave',duration:2}),seed:23},{time:40,key:'z'},{time:75,key:'w'}],null,'Group test');tl.scrollIntoView({block:'center'});");
+ await wait("tlView?.markers.length===4");
+ const point=async(x,y)=>await ev("(()=>{const r=tl.getBoundingClientRect();return {x:r.left+"+x+"*r.width/tl.width,y:r.top+"+y+"*r.height/tl.height}})()");
+ const click=async(p,modifiers=0)=>{await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,modifiers,...p});await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',buttons:0,clickCount:1,modifiers,...p})};
+ const drag=async(a,b,modifiers=0)=>{await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,modifiers,...a});await call('Input.dispatchMouseEvent',{type:'mouseMoved',button:'left',buttons:1,modifiers,...b});await sleep(120);await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',buttons:0,clickCount:1,modifiers,...b});await sleep(120)};
+ let marks=await ev("tlView.markers.map(m=>({x:m.x,y:m.y}))");
+ await drag(await point(marks[0].x-12,76),await point(marks[2].x+12,190));
+ assert.equal(await ev('tlSelection.size'),3);assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[20,30,40]);console.log('PASS actual mouse marquee across scene, FX and title lanes');
+ await click(await point(marks[3].x,marks[3].y+12),8);assert.equal(await ev('tlSelection.size'),4);
+ await click(await point(marks[3].x,marks[3].y+12),8);assert.equal(await ev('tlSelection.size'),3);console.log('PASS actual Shift-click adds and removes selection');
+ const step=await ev("(tl.width-tlView.gutter-tlView.right)/tlView.span*10");
+ await drag(await point(marks[1].x,marks[1].y+12),await point(marks[1].x+step,marks[1].y+12));
+ const shifted=await ev('selectedCues().map(c=>c.time)');assert.ok(Math.abs(shifted[0]-30)<.25);assert.ok(Math.abs(shifted[1]-shifted[0]-10)<1e-6);assert.ok(Math.abs(shifted[2]-shifted[1]-10)<1e-6);assert.equal(await ev("cues.find(c=>c.key==='w').time"),75);assert.equal(await ev("cues.find(c=>c.key==='fx1').fx.duration"),2);console.log('PASS actual group drag preserves spacing, FX snapshot and unrelated cue');
+ await ev("$('tlUndo').click()");assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[20,30,40]);
+ await ev("$('tlTime').value='50';$('tlDuplicate').click()");assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[50,60,70]);assert.equal(await ev('cues.length'),7);await ev("$('tlDelete').click()");assert.equal(await ev('cues.length'),4);await ev("$('tlUndo').click()");assert.equal(await ev('cues.length'),7);assert.equal(await ev('tlSelection.size'),3);console.log('PASS group duplicate, delete and undo');
+ await ev("tl.focus();$('tlSnap').checked=false");await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[50.01,60.01,70.01]);console.log('PASS keyboard nudge');
+ await ev("$('tlUndo').click();$('tlSnap').checked=true;project.bpm=120;project.beatOffset=0;project.beatDiv=1;tl.scrollIntoView({block:'center'})");await sleep(150);
+ marks=await ev("tlView.markers.filter(m=>tlSelection.has(m.cue)).map(m=>({x:m.x,y:m.y}))");
+ const smallShift=await ev("(tl.width-tlView.gutter-tlView.right)/tlView.span*1.28");
+ await drag(await point(marks[0].x,marks[0].y+12),await point(marks[0].x+smallShift,marks[0].y+12));assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[51.5,61.5,71.5]);console.log('PASS snapped anchor group drag');
+ await ev("tl.focus()");await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});assert.equal(await ev('tlSelection.size'),0);console.log('PASS Escape clears selection');
  for(const p of ['asset-lab.html','pack-workshop.html']){await call('Page.navigate',{url:origin+'/'+p});await wait('document.readyState==="complete"');await sleep(500);assert.equal(await ev('document.querySelectorAll("canvas").length>0'),true);console.log('PASS '+p+' loaded')}
  assert.deepEqual(errors,[]);console.log('PASS zero uncaught browser exceptions');console.log('ALL BROWSER LIBRARY CHECKS PASSED');
 }
