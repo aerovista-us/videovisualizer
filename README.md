@@ -3,7 +3,7 @@
 
 A local-first, keyboard-performed music-video studio. The stage is a 1920×1080 canvas; load a song, perform a visual world in time with the music, record the cues, refine the take, and capture the result. The permanent transport, sequencer and capture engine is separate from declarative production packs and reusable universal effects.
 
-**Release state:** V0.7.4 development candidate; verified local installation on December 5, 2026. Main promotion remains gated on V1 acceptance. See [developer handoff](docs/HANDOFF.md), [release acceptance](docs/RELEASE-ACCEPTANCE.md) and [PR #1](https://github.com/aerovista-us/videovisualizer/pull/1).
+**Release state:** V0.7.5 Director Precision development candidate; native and browser regression passed December 5, 2026. Main promotion remains gated on V1 acceptance. See [developer handoff](docs/HANDOFF.md), [release acceptance](docs/RELEASE-ACCEPTANCE.md) and [PR #1](https://github.com/aerovista-us/videovisualizer/pull/1).
 
 ## Start locally
 

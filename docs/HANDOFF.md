@@ -78,3 +78,6 @@ Marquee select across lanes, Shift/Ctrl/Cmd-click toggle selection, Select all, 
 
 ## Local installation reconciliation (2026-12-05)
 V0.7.4 application commit `3cdf948476c33daaeb88933ba1aafb17c92cb579` was copied to the shared standalone StageDeck installation; 59/59 payload files verified, 13/13 native suites passed, full Chromium regression passed from destination. Prior V0.5.1 folder preserved. This documents the last verified install, not a fresh comparison of subsequent local edits. The development branch remains the source of truth until V1 promotion.
+
+## V0.7.5 Director Precision
+64× zoom, independent panning, fit and follow controls, modifier-wheel navigation, 40-step cue history with redo, proportional section retiming, history-aware sample retention, and whole-group selection after repeat/macro insertion. No schema changes. All 13 native suites and full isolated Chromium regression passed. Manual edits remain paused/disarmed. History is session-only and reset by song/production/project changes, cue import or live take edits. See timeline-authoring.md. V1 gate unchanged.

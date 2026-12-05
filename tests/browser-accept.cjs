@@ -103,6 +103,18 @@ async function main(){
  const smallShift=await ev("(tl.width-tlView.gutter-tlView.right)/tlView.span*1.28");
  await drag(await point(marks[0].x,marks[0].y+12),await point(marks[0].x+smallShift,marks[0].y+12));assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[51.5,61.5,71.5]);console.log('PASS snapped anchor group drag');
  await ev("tl.focus()");await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});assert.equal(await ev('tlSelection.size'),0);console.log('PASS Escape clears selection');
+ // Director Precision: multi-step history, retime, independent timeline navigation.
+ await ev("window.confirm=()=>true;stop();$('tlSnap').checked=false;commitTimeline([{time:20,key:'2'},{time:30,key:'fx1',fx:StageFX.validate({type:'shockwave',duration:2}),seed:23},{time:40,key:'z'},{time:75,key:'w'}],null,'Precision fixture');setTimelineSelection(cues.slice(0,3));");
+ await ev("$('tlRetimeFrom').value='50';$('tlRetimeTo').value='60';$('tlRetimeApply').click()");
+ assert.deepEqual(await ev("selectedCues().map(c=>c.time)"),[50,55,60]);assert.equal(await ev("cues.find(c=>c.key==='fx1').fx.duration"),2);assert.equal(await ev("cues.find(c=>c.key==='w').time"),75);console.log('PASS section retime preserves effect payload and unrelated cue');
+ await ev("$('tlTime').value='70';$('tlMove').click()");assert.deepEqual(await ev("selectedCues().map(c=>c.time)"),[70,75,80]);
+ await ev("$('tlUndo').click();$('tlUndo').click()");assert.deepEqual(await ev("selectedCues().map(c=>c.time)"),[20,30,40]);
+ await ev("$('tlRedo').click();$('tlRedo').click()");assert.deepEqual(await ev("selectedCues().map(c=>c.time)"),[70,75,80]);
+ await ev("$('tlUndo').click();$('tlTime').value='90';$('tlMove').click()");assert.deepEqual(await ev("selectedCues().map(c=>c.time)"),[90,95,100]);assert.equal(await ev("$('tlRedo').disabled"),true);console.log('PASS multistep undo, redo and history branch invalidation');
+ await ev("stop();$('tlZoom').value='8';$('tlZoom').oninput();$('tlPan').value='750';$('tlPan').oninput()");
+ assert.equal(await ev("$('tlFollow').checked"),false);const navStart=await ev('tlView.start');assert.ok(navStart>100);assert.equal(await ev('pos()'),0);
+ await ev("$('tlPageBack').click()");assert.ok(await ev('tlView.start')<navStart);assert.equal(await ev('pos()'),0);await ev("$('tlFit').click()");assert.equal(await ev('tlView.start'),0);assert.equal(await ev('tlView.span'),220);assert.equal(await ev("$('tlFollow').checked"),true);console.log('PASS independent timeline pan, zoom, follow and fit');
+ await ev("selectProduction(StageSaga.id)");assert.equal(await ev('tlHistory.status(cues).undo'),0);assert.equal(await ev('tlHistory.status(cues).redo'),0);console.log('PASS production switch clears edit history');
  for(const p of ['asset-lab.html','pack-workshop.html']){await call('Page.navigate',{url:origin+'/'+p});await wait('document.readyState==="complete"');await sleep(500);assert.equal(await ev('document.querySelectorAll("canvas").length>0'),true);console.log('PASS '+p+' loaded')}
  assert.deepEqual(errors,[]);console.log('PASS zero uncaught browser exceptions');console.log('ALL BROWSER LIBRARY CHECKS PASSED');
 }
