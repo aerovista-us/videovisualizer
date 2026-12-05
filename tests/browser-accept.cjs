@@ -1,0 +1,141 @@
+const {spawn}=require('node:child_process'), http=require('node:http'), fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
+const root=path.resolve(process.env.STAGEDECK_ROOT||path.join(__dirname,'..')), work=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'stagedeck-browser-')), profile=path.join(work,'browser-profile'), downloads=path.join(work,'downloads');
+console.log('Evidence directory:',work);
+fs.mkdirSync(downloads,{recursive:true}); let browser, ws, server; const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function main(){
+ server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localhost'),p=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':u.pathname));if(!p.startsWith(root+'/')||!fs.existsSync(p)){res.writeHead(404);res.end();return}const ext=path.extname(p),types={'.html':'text/html','.js':'application/javascript','.json':'application/json','.svg':'image/svg+xml'};res.setHeader('Content-Type',types[ext]||'application/octet-stream');fs.createReadStream(p).pipe(res)}); await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+ browser=spawn(process.env.CHROMIUM_BIN||'chromium',[...(process.env.STAGEDECK_NO_SANDBOX==='1'?['--no-sandbox']:[]),'--disable-dev-shm-usage','--disable-gpu','--autoplay-policy=no-user-gesture-required','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});let port;browser.stderr.on('data',b=>{let m=b.toString().match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/);if(m)port=+m[1]});
+ for(let i=0;i<100&&!port;i++)await sleep(100);assert.ok(port,'debug port');const targets=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((ok,fail)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',fail,{once:true})});let seq=0,pending=new Map(),errors=[];ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.fail(Error(m.error.message)):p.ok(m.result)}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text)});
+ function call(method,params={}){return new Promise((ok,fail)=>{const id=++seq;pending.set(id,{ok,fail});ws.send(JSON.stringify({id,method,params}));setTimeout(()=>{if(pending.delete(id))fail(Error('CDP timeout '+method))},15000).unref()})}
+ async function ev(expression){const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
+ async function wait(expr,ms=12000){for(let i=0;i<ms/100;i++){try{if(await ev(expr))return}catch{}await sleep(100)}throw Error('Timeout '+expr+' status='+await ev('document.getElementById("libStatus")?.textContent'))}
+ await call('Runtime.enable');await call('Page.enable');await call('Page.setDownloadBehavior',{behavior:'allow',downloadPath:downloads});await call('Page.navigate',{url:origin});await wait('typeof localLibrary!=="undefined" && !!localLibrary');console.log('PASS Director real browser boot');
+ await ev(`(()=>{const n=48000*8,b=new ArrayBuffer(44+n*2),v=new DataView(b),put=(o,s)=>[...s].forEach((x,i)=>v.setUint8(o+i,x.charCodeAt(0)));put(0,'RIFF');v.setUint32(4,36+n*2,true);put(8,'WAVE');put(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,48000,true);v.setUint32(28,96000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);put(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.sin(i*2*Math.PI*440/48000)*3000,true);window.testWav=new File([b],'synthetic-test.wav',{type:'audio/wav'});$('audioFile').onchange({target:{files:[testWav],value:''}});$('title').value='Library test';$('title').oninput();$('libName').value='Acceptance A';$('tlAction').value='3';$('tlTime').value='1';$('tlAdd').onclick();return true})()`);
+ await wait('audio.duration>7.9 && !!wavePeaks');assert.equal(await ev('cues.length'),1);await ev("$('libSave').onclick()");await wait('!libraryBusy && activeLibrary?.revision===1');const id=await ev('activeLibrary.id');console.log('PASS WAV decode and named save with cue');
+ await ev("$('libName').value='Acceptance B';$('libCopy').onclick()");await wait('!libraryBusy && libraryRows.filter(x=>x.kind==="project").length===2');assert.equal(await ev('new Set(libraryRows.map(x=>x.songId)).size'),1);console.log('PASS copy shares immutable song ID');
+ await ev("$('libRecovery').checked=true;$('libRecovery').onchange()");await wait('!libraryBusy && libraryRows.some(x=>x.kind==="recovery")');console.log('PASS real recovery checkpoint');
+ await call('Page.reload');await wait('typeof localLibrary!=="undefined" && !!localLibrary && libraryRows.length===3');await ev(`window.confirm=()=>true;$('libSelect').value=${JSON.stringify(id)};$('libOpen').onclick()`);await wait('!libraryBusy && audio.duration>7.9 && cues.length===1');assert.equal(await ev('project.title'),'Library test');console.log('PASS reload / open restores song and timeline');
+ const stale=await ev(`(async()=>{const other=await StageLibrary.open(indexedDB),m=await other.get(${JSON.stringify(id)});let rejected=false;try{await other.put({id:m.meta.id,name:'stale',project:m.project,track:m.song,expected:0})}catch(e){rejected=e.message.includes('another tab')}other.close();return rejected})()`);assert.ok(stale);console.log('PASS stale revision rejection');
+ await ev("$('libBundle').onclick()");await wait('!libraryBusy');for(let i=0;i<50&&!fs.readdirSync(downloads).some(x=>x.endsWith('.stagebundle'));i++)await sleep(100);const file=fs.readdirSync(downloads).find(x=>x.endsWith('.stagebundle'));assert.ok(file,'bundle download');console.log('PASS actual bundle download',file,fs.statSync(path.join(downloads,file)).size);
+ await ev("window.bundleCopy=StageLibrary.bundle(snapshot(),songAsset);$('libNew').onclick()");await wait('!libraryBusy && !songAsset && cues.length===0');await ev("$('libImport').onchange({target:{files:[bundleCopy],value:''}})");await wait('!libraryBusy && !!songAsset && audio.duration>7.9 && cues.length===1');console.log('PASS full bundle round trip');
+ await ev("$('libRestore').onclick()");await wait('!libraryBusy && !activeLibrary && audio.duration>7.9 && cues.length===1');console.log('PASS recovery restore as unsaved copy');
+ await ev(`$('libSelect').value=${JSON.stringify(id)};$('libDelete').onclick()`);await wait('!libraryBusy && libraryRows.filter(x=>x.kind==="project").length===1');assert.equal(await ev('songAsset.name'),'synthetic-test.wav');console.log('PASS delete retains active work and shared song');
+ // Actual sample import, mixed audio recording, and cue dispatch in Chromium.
+ await ev("window.confirm=()=>true; $('sampleFile').onchange({target:{files:[new File([songAsset.blob],'impact.wav',{type:'audio/wav'})],value:''}})");
+ await wait("!sampleBusy && project.sampleAssets.length===1");
+ await ev("$('sampleStart').value='0';$('sampleEnd').value='0.25';$('sampleApply').onclick();$('tlAction').value='sample1';$('tlTime').value='0.5';$('tlAdd').onclick();$('tlAction').value='fx1';$('tlTime').value='0.5';$('tlAdd').onclick();$('loop').checked=false;stop()");
+ assert.equal(await ev("cues.filter(c=>c.sample).length"),1);console.log('PASS actual WAV sample decode and audio cue');
+ await ev("$('rec').onclick()");await wait("recording && !$('endRec').disabled");await ev("togglePlay()");await sleep(2800);
+ await ev("$('endRec').onclick()");await wait("!recording");await ev("stop()");
+ for(let i=0;i<100&&!fs.readdirSync(downloads).some(x=>x.endsWith('.webm')||x.endsWith('.mp4'));i++)await sleep(100);
+ const clip=fs.readdirSync(downloads).find(x=>x.endsWith('.webm')||x.endsWith('.mp4'));assert.ok(clip,'actual recording download');assert.ok(fs.statSync(path.join(downloads,clip)).size>10000,'recording data');
+ const probe=require('node:child_process').spawnSync('ffprobe',['-v','error','-show_streams','-show_format','-of','json',path.join(downloads,clip)],{encoding:'utf8'});if(probe.status===0){const info=JSON.parse(probe.stdout),v=info.streams.find(x=>x.codec_type==='video'),a=info.streams.find(x=>x.codec_type==='audio');assert.ok(v&&a,'recording must have video and audio');assert.equal(v.width,1920);assert.equal(v.height,1080);console.log('PASS recording stream inspection',JSON.stringify({video:v.codec_name,audio:a.codec_name,width:v.width,height:v.height,duration:info.format.duration,bytes:info.format.size}))}else{console.log('BLOCKED ffprobe stream inspection; capture file exists',clip,fs.statSync(path.join(downloads,clip)).size)}
+ // Live effect recording: actual playback, real keyboard dispatch, overdub, snap and replay.
+ await ev("stop();window.confirm=()=>true; $('clearCues').onclick(); $('tlAction').value='3'; $('tlTime').value='0.4'; $('tlAdd').onclick(); $('loop').checked=false; $('snap').checked=false; $('liveRecord').click(); trigger('q')");
+ assert.equal(await ev('cues.length'),1);assert.equal(await ev('armed'),true);console.log('PASS armed but paused audition is not recorded');
+ await ev("togglePlay()");await wait("playing && pos()>0.55");
+ assert.equal(await ev('s.round'),2);assert.equal(await ev('cues.length'),1);console.log('PASS existing scheduled ROUND 2 fires while recording');
+ await call('Input.dispatchKeyEvent',{type:'keyDown',key:'q',code:'KeyQ',windowsVirtualKeyCode:81});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'q',code:'KeyQ',windowsVirtualKeyCode:81});
+ await wait("cues.some(c=>c.key==='q')");assert.equal(await ev('liveTake.status().count'),1);assert.ok(await ev("cues.find(c=>c.key==='q').time>=0.55 && cues.find(c=>c.key==='q').time<=pos()"));
+ await ev("$('snap').checked=true;project.bpm=60;project.beatOffset=0;project.beatDiv=1");
+ await wait("pos()>1.55 && pos()<1.92",3000);
+ await call('Input.dispatchKeyEvent',{type:'keyDown',key:'!',code:'Digit1',modifiers:8,windowsVirtualKeyCode:49});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'!',code:'Digit1',modifiers:8,windowsVirtualKeyCode:49});
+ await wait("cues.some(c=>c.key==='fx1')");assert.equal(await ev("cues.find(c=>c.key==='fx1').time"),2);assert.equal(await ev('liveTake.status().count'),2);
+ await ev("$('tlRecord').click()");assert.equal(await ev('armed'),false);assert.equal(await ev('playing'),true);await wait('pos()>2.15');assert.equal(await ev("fxEvents.filter(e=>e.fx.type==='lightning').length"),1);console.log('PASS real Q and Shift+1 recording, snapped FX fires once after disarming');
+ await ev("$('liveRecord').click();$('snap').checked=false;$('tlAction').value='sample1';$('liveFire').click()");await wait("cues.some(c=>c.sample)");assert.equal(await ev('liveTake.status().count'),1);console.log('PASS selected audio sample records while playing');
+ await ev("togglePlay()");await wait("!playing");const n=await ev('cues.length');await ev("trigger('w')");assert.equal(await ev('cues.length'),n);await ev("togglePlay()");await wait('playing');await ev("trigger('w')");assert.equal(await ev('cues.length'),n+1);console.log('PASS pause audition and resumed live recording');
+ await ev("stop()");assert.equal(await ev('armed'),false);assert.ok(await ev("!liveTake.skip(cues.find(c=>c.key==='fx1'))"));await ev("togglePlay()");await wait('pos()>2.1');assert.equal(await ev("fxEvents.filter(e=>e.fx.type==='lightning').length"),1);assert.equal(await ev('cues.length'),n+1);console.log('PASS reset replays saved cues without rerecording');
+ await ev("stop()");
+ // Element Forge: real Canvas render, scene changes, live FX recording, Workshop API v3 authoring.
+ await ev("window.confirm=()=>true;stop();selectProduction('prism-forge')");
+ await wait("project.pack?.id==='prism-forge' && mediaReady");
+ assert.equal(await ev("project.pack.apiVersion"),3);assert.equal(await ev("project.pack.layers.length"),10);
+ const sceneHashes=[];
+ for(let i=0;i<3;i++){await ev("trigger('"+(i+1)+"')");await sleep(160);sceneHashes.push(await ev("canvas.toDataURL('image/png').slice(-4096)"));const png=await ev("canvas.toDataURL('image/png').split(',')[1]");fs.writeFileSync(path.join(work,'prism-scene-'+(i+1)+'.png'),Buffer.from(png,'base64'))}
+ assert.equal(new Set(sceneHashes).size,3);console.log('PASS Prism Forge three distinct Canvas scenes');
+ await ev("$('fxSlot').value='0';$('fxType').value='shockwave';$('fxType').onchange();$('fxApply').click();$('snap').checked=false;$('liveRecord').click();togglePlay()");
+ await wait('playing && pos()>0.3');await call('Input.dispatchKeyEvent',{type:'keyDown',key:'!',code:'Digit1',modifiers:8,windowsVirtualKeyCode:49});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'!',code:'Digit1',modifiers:8,windowsVirtualKeyCode:49});await wait("cues.some(c=>c.fx?.type==='shockwave')");assert.equal(await ev("fxEvents.filter(e=>e.fx.type==='shockwave').length"),1);await ev("stop()");console.log('PASS new shockwave FX live record');
+ await call('Page.navigate',{url:origin+'/pack-workshop.html'});await wait("typeof pack!=='undefined' && !!pack");
+ await ev("document.getElementById('elementPreset').value='tunnel';document.getElementById('addElement').click()");
+ assert.equal(await ev('pack.apiVersion'),3);assert.equal(await ev('pack.layers[layerIndex].type'),'tunnel');
+ await ev("document.getElementById('ex').value='.35';document.getElementById('ex').onchange();document.getElementById('er').value='25';document.getElementById('er').onchange()");
+ assert.equal(await ev('pack.layers[layerIndex].x'),.35);assert.equal(await ev('pack.layers[layerIndex].rotation'),25);const numLayers=await ev('pack.layers.length');
+ await ev("document.getElementById('cloneLayer').click()");assert.equal(await ev('pack.layers.length'),numLayers+1);assert.equal(await ev('pack.layers[layerIndex].x'),.35);
+ await ev("document.getElementById('addKinetic').click()");assert.equal(await ev('pack.apiVersion'),3);console.log('PASS Workshop add/transform/duplicate and mixed-media compatibility');
+ await ev("document.getElementById('export').click()");await sleep(400);assert.ok(fs.readdirSync(downloads).some(x=>x.endsWith('.stagepack.json')));console.log('PASS API v3 pack export');
+ // Final Boss Saga: both built-in scores, actual import, deterministic scene reconstruction and recording.
+ await call('Page.navigate',{url:origin+'/index.html'});await wait("typeof localLibrary!=='undefined' && !!localLibrary");
+ await ev("window.confirm=()=>true;selectProduction(StageSaga.id);$('sagaPart').value='1';$('sagaLoad').click()");
+ assert.equal(await ev('cues.length'),101);assert.equal(await ev('project.title'),'FINAL BOSS — BUILT DIFFERENT');assert.equal(await ev("$('sagaTools').hidden"),false);
+ await ev("reconstruct(170)");assert.equal(await ev("packState.scene"),3);assert.equal(await ev('packState.saga.hp'),8);console.log('PASS Part I score and critical health cliffhanger');
+ await ev("$('sagaPart').value='2';$('sagaLoad').click()");assert.equal(await ev('cues.length'),111);
+ await ev("reconstruct(15.2)");assert.equal(await ev('packState.saga.mask'),127);await ev("reconstruct(21)");assert.equal(await ev('packState.scene'),5);assert.equal(await ev('packState.saga.form'),true);
+ await ev("reconstruct(145)");assert.equal(await ev('packState.saga.enemy'),0);await ev("reconstruct(151)");assert.equal(await ev('packState.scene'),6);console.log('PASS Part II reboot, transformation, knockout and victory');
+ const sagaHashes=[];
+ for(const key of ['1','2','3','y','b','4','8','v']){await ev("trigger('"+key+"')");await sleep(100);const png=await ev("canvas.toDataURL('image/png').split(',')[1]");const buffer=Buffer.from(png,'base64');fs.writeFileSync(path.join(work,'saga-'+key+'.png'),buffer);sagaHashes.push(require('node:crypto').createHash('sha256').update(buffer).digest('hex'))}assert.equal(new Set(sagaHashes).size,8);console.log('PASS eight distinct saga canvas scenes');
+ await ev("stop();$('sagaExport').click()");await sleep(350);assert.ok(fs.readdirSync(downloads).includes('final-boss-part-2.cues.json'));
+ const raw=fs.readFileSync(path.join(root,'packs','final-boss-part-1.cues.json'),'utf8');
+ await ev("document.getElementById('importCues').onchange({target:{files:[new File(["+JSON.stringify(raw)+"],'part1.json',{type:'application/json'})],value:''}})");await wait('cues.length===101');console.log('PASS standard v4 cue import and export');
+ await ev("stop();$('auto').checked=false;$('liveRecord').click();togglePlay()");await wait("playing && pos()>.2");await call('Input.dispatchKeyEvent',{type:'keyDown',key:'a',code:'KeyA',windowsVirtualKeyCode:65});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'a',code:'KeyA',windowsVirtualKeyCode:65});await wait('cues.length===102');assert.equal(await ev('packState.saga.event'),'nexus');await ev('stop()');console.log('PASS live-recorded division power');
+ await call('Page.navigate',{url:origin+'/pack-workshop.html'});await wait("typeof pack!=='undefined' && !!pack");
+ await ev("window.confirm=()=>true;document.getElementById('template').value=StageSaga.id;document.getElementById('clone').click()");assert.equal(await ev('pack.layers[0].type'),'saga');assert.equal(await ev('pack.pads.a.event'),'nexus');console.log('PASS Workshop cloned saga pack');
+ // Actual mouse marquee and group dragging across multiple lanes.
+ await call('Page.navigate',{url:origin+'/index.html'});await wait("typeof localLibrary!=='undefined' && !!localLibrary");
+ await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+ await ev("window.confirm=()=>true;stop();$('tlSnap').checked=false;commitTimeline([{time:20,key:'2'},{time:30,key:'fx1',fx:StageFX.validate({type:'shockwave',duration:2}),seed:23},{time:40,key:'z'},{time:75,key:'w'}],null,'Group test');tl.scrollIntoView({block:'center'});");
+ await wait("tlView?.markers.length===4");
+ const point=async(x,y)=>await ev("(()=>{const r=tl.getBoundingClientRect();return {x:r.left+"+x+"*r.width/tl.width,y:r.top+"+y+"*r.height/tl.height}})()");
+ const click=async(p,modifiers=0)=>{await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,modifiers,...p});await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',buttons:0,clickCount:1,modifiers,...p})};
+ const drag=async(a,b,modifiers=0)=>{await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,modifiers,...a});await call('Input.dispatchMouseEvent',{type:'mouseMoved',button:'left',buttons:1,modifiers,...b});await sleep(120);await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',buttons:0,clickCount:1,modifiers,...b});await sleep(120)};
+ let marks=await ev("tlView.markers.map(m=>({x:m.x,y:m.y}))");
+ await drag(await point(marks[0].x-12,76),await point(marks[2].x+12,230));
+ assert.equal(await ev('tlSelection.size'),3);assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[20,30,40]);console.log('PASS actual mouse marquee across scene, FX and title lanes');
+ await click(await point(marks[3].x,marks[3].y+12),8);assert.equal(await ev('tlSelection.size'),4);
+ await click(await point(marks[3].x,marks[3].y+12),8);assert.equal(await ev('tlSelection.size'),3);console.log('PASS actual Shift-click adds and removes selection');
+ const step=await ev("(tl.width-tlView.gutter-tlView.right)/tlView.span*10");
+ await drag(await point(marks[1].x,marks[1].y+12),await point(marks[1].x+step,marks[1].y+12));
+ const shifted=await ev('selectedCues().map(c=>c.time)');assert.ok(Math.abs(shifted[0]-30)<.25);assert.ok(Math.abs(shifted[1]-shifted[0]-10)<1e-6);assert.ok(Math.abs(shifted[2]-shifted[1]-10)<1e-6);assert.equal(await ev("cues.find(c=>c.key==='w').time"),75);assert.equal(await ev("cues.find(c=>c.key==='fx1').fx.duration"),2);console.log('PASS actual group drag preserves spacing, FX snapshot and unrelated cue');
+ await ev("$('tlUndo').click()");assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[20,30,40]);
+ await ev("$('tlTime').value='50';$('tlDuplicate').click()");assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[50,60,70]);assert.equal(await ev('cues.length'),7);await ev("$('tlDelete').click()");assert.equal(await ev('cues.length'),4);await ev("$('tlUndo').click()");assert.equal(await ev('cues.length'),7);assert.equal(await ev('tlSelection.size'),3);console.log('PASS group duplicate, delete and undo');
+ await ev("tl.focus();$('tlSnap').checked=false");await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[50.01,60.01,70.01]);console.log('PASS keyboard nudge');
+ await ev("$('tlUndo').click();$('tlSnap').checked=true;project.bpm=120;project.beatOffset=0;project.beatDiv=1;tl.scrollIntoView({block:'center'})");await sleep(150);
+ marks=await ev("tlView.markers.filter(m=>tlSelection.has(m.cue)).map(m=>({x:m.x,y:m.y}))");
+ const smallShift=await ev("(tl.width-tlView.gutter-tlView.right)/tlView.span*1.28");
+ await drag(await point(marks[0].x,marks[0].y+12),await point(marks[0].x+smallShift,marks[0].y+12));assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[51.5,61.5,71.5]);console.log('PASS snapped anchor group drag');
+ await ev("tl.focus()");await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});assert.equal(await ev('tlSelection.size'),0);console.log('PASS Escape clears selection');
+ // Director Precision: multi-step history, retime, independent timeline navigation.
+ await ev("window.confirm=()=>true;stop();$('tlSnap').checked=false;commitTimeline([{time:20,key:'2'},{time:30,key:'fx1',fx:StageFX.validate({type:'shockwave',duration:2}),seed:23},{time:40,key:'z'},{time:75,key:'w'}],null,'Precision fixture');setTimelineSelection(cues.slice(0,3));");
+ await ev("$('tlRetimeFrom').value='50';$('tlRetimeTo').value='60';$('tlRetimeApply').click()");
+ assert.deepEqual(await ev("selectedCues().map(c=>c.time)"),[50,55,60]);assert.equal(await ev("cues.find(c=>c.key==='fx1').fx.duration"),2);assert.equal(await ev("cues.find(c=>c.key==='w').time"),75);console.log('PASS section retime preserves effect payload and unrelated cue');
+ await ev("$('tlTime').value='70';$('tlMove').click()");assert.deepEqual(await ev("selectedCues().map(c=>c.time)"),[70,75,80]);
+ await ev("$('tlUndo').click();$('tlUndo').click()");assert.deepEqual(await ev("selectedCues().map(c=>c.time)"),[20,30,40]);
+ await ev("$('tlRedo').click();$('tlRedo').click()");assert.deepEqual(await ev("selectedCues().map(c=>c.time)"),[70,75,80]);
+ await ev("$('tlUndo').click();$('tlTime').value='90';$('tlMove').click()");assert.deepEqual(await ev("selectedCues().map(c=>c.time)"),[90,95,100]);assert.equal(await ev("$('tlRedo').disabled"),true);console.log('PASS multistep undo, redo and history branch invalidation');
+ await ev("stop();$('tlZoom').value='8';$('tlZoom').oninput();$('tlPan').value='750';$('tlPan').oninput()");
+ assert.equal(await ev("$('tlFollow').checked"),false);const navStart=await ev('tlView.start');assert.ok(navStart>100);assert.equal(await ev('pos()'),0);
+ await ev("$('tlPageBack').click()");assert.ok(await ev('tlView.start')<navStart);assert.equal(await ev('pos()'),0);await ev("$('tlFit').click()");assert.equal(await ev('tlView.start'),0);assert.equal(await ev('tlView.span'),220);assert.equal(await ev("$('tlFollow').checked"),true);console.log('PASS independent timeline pan, zoom, follow and fit');
+ await ev("selectProduction(StageSaga.id)");assert.equal(await ev('tlHistory.status(cues).undo'),0);assert.equal(await ev('tlHistory.status(cues).redo'),0);console.log('PASS production switch clears edit history');
+
+ await ev("selectProduction('legacy');stop();$('tlAction').value='tr';$('tlTime').value='2';$('tlAdd').click()");
+ assert.equal(await ev('project.transitionBank.length'),8);assert.equal(await ev('cues.length'),1);assert.equal(await ev("cues[0].key"),'tr');assert.equal(await ev("$('tlTransitionEdit').hidden"),false);
+ await ev("setTimelineSelection([cues[0]])");assert.equal(await ev("$('tlTransitionEdit').hidden"),false);
+ await ev("$('tlTrType').value='iris';$('tlTrLabel').value='Boss iris';$('tlTrColor').value='#112233';$('tlTrDuration').value='1.6';$('tlTrIntensity').value='.85';$('tlTrApply').click()");
+ assert.equal(await ev("cues[0].transition.type"),'iris');assert.equal(await ev("cues[0].transition.duration"),1.6);assert.equal(await ev("cues[0].transition.label"),'Boss iris');console.log('PASS transition cue placement and independent inspector snapshot editing');
+ await ev("$('trSlot').value='5';$('trSlot').dispatchEvent(new Event('change'));$('tlTime').value='4';$('tlAdd').click()");
+ assert.equal(await ev("cues.filter(c=>c.key==='tr').length"),2);assert.equal(await ev("cues[1].transition.type"),'iris');
+ await ev("updateTimeline(performance.now(),pos())");assert.equal(await ev("tlView.markers.find(m=>m.cue===cues[0]).y"),157);console.log('PASS dedicated transition timeline lane and duration markers');
+ await ev("stop();$('auto').checked=true;seekTimeline(2.4)");assert.equal(await ev('transitionEvents.length'),1);assert.ok(Math.abs(await ev("StageTransitions.progress(transitionEvents[0],2.4)")-.25)<1e-6);
+ await ev("seekTimeline(4.5)");assert.equal(await ev('transitionEvents.length'),1);assert.equal(await ev("transitionEvents[0].time"),4);console.log('PASS transition playback state reconstructs correctly on seek');
+ assert.equal(await ev("StageMacros.create('Transition macro',2,3,cues,project.pack,validCues).events[0].key"),'tr');
+ assert.equal(await ev("snapshot().version"),4);assert.equal(await ev("StageLibrary.payload(snapshot()).size>0"),true);
+ assert.equal(await ev("validCues([{time:1,key:'tr',transition:{type:'iris',duration:1}}]).length"),1);
+ assert.equal(await ev("(()=>{try{validCues([{time:1,key:'tr',transition:{type:'bogus'}}]);return false}catch{return true}})()"),true);console.log('PASS project v4, cue v5 validation and transition macro preservation');
+ const fade=await ev("(()=>{const c=document.createElement('canvas');c.width=100;c.height=50;const x=c.getContext('2d');x.fillStyle='#ff0000';x.fillRect(0,0,100,50);const e={time:0,seed:1,transition:StageTransitions.validate({type:'fade',color:'#000000',duration:1,intensity:1})};StageTransitions.render(x,100,50,[e],.5);return Array.from(x.getImageData(50,25,1,1).data)})()");
+ assert.ok(fade[0]>90&&fade[0]<180);const wipe=await ev("(()=>{const c=document.createElement('canvas');c.width=100;c.height=50;const x=c.getContext('2d');x.fillStyle='#ff0000';x.fillRect(0,0,100,50);StageTransitions.render(x,100,50,[{time:0,seed:2,transition:StageTransitions.validate({type:'wipe-left',color:'#00ffff',duration:1,intensity:1})}],.5);return [Array.from(x.getImageData(25,25,1,1).data),Array.from(x.getImageData(75,25,1,1).data)]})()");
+ assert.ok(wipe[1][1]>wipe[0][1]);console.log('PASS real canvas fade and directional wipe pixel rendering');
+ await ev("restoreProject({version:3,project:{title:'Legacy project'},cues:[]}).then(()=>true)");assert.equal(await ev('project.transitionBank.length'),8);assert.equal(await ev('snapshot().version'),4);console.log('PASS legacy project v3 migrates with default transition presets');
+
+ for(const p of ['asset-lab.html','pack-workshop.html']){await call('Page.navigate',{url:origin+'/'+p});await wait('document.readyState==="complete"');await sleep(500);assert.equal(await ev('document.querySelectorAll("canvas").length>0'),true);console.log('PASS '+p+' loaded')}
+ assert.deepEqual(errors,[]);console.log('PASS zero uncaught browser exceptions');console.log('ALL BROWSER LIBRARY CHECKS PASSED');
+}
+main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{ws?.close();browser?.kill();server?.close()});

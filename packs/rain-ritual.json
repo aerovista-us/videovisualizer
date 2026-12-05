@@ -1,0 +1,136 @@
+{
+  "kind": "stagepack",
+  "apiVersion": 1,
+  "id": "rain-ritual",
+  "version": "1.0.0",
+  "name": "Rain Ritual",
+  "description": "No fighters. Hypnotic occult rings, rainfall, spectral waveform and dark typography.",
+  "layers": [
+    {
+      "type": "gradient",
+      "color": "#632a82",
+      "opacity": 0.6
+    },
+    {
+      "type": "stars",
+      "color": "#dd9bff",
+      "count": 64,
+      "opacity": 0.7
+    },
+    {
+      "type": "rain",
+      "color": "#9bc9ef",
+      "count": 100,
+      "opacity": 0.52
+    },
+    {
+      "type": "rings",
+      "color": "#e1a0ff",
+      "count": 6,
+      "opacity": 0.55
+    },
+    {
+      "type": "wave",
+      "color": "#db90fb",
+      "opacity": 0.85
+    },
+    {
+      "type": "bars",
+      "color": "#8744bc",
+      "count": 64,
+      "opacity": 0.7
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Midnight",
+      "background": "#0c0715",
+      "accent": "#e9b5fc",
+      "caption": "IT'S RAINING",
+      "layers": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "The Ritual",
+      "background": "#140923",
+      "accent": "#f0b7ff",
+      "caption": "RAIN RITUAL",
+      "layers": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "After Hours",
+      "background": "#080d18",
+      "accent": "#b7dafa",
+      "caption": "DON'T LET IT STOP",
+      "layers": [
+        0,
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "pads": {
+    "1": {
+      "label": "Midnight",
+      "action": "scene",
+      "index": 0
+    },
+    "2": {
+      "label": "The Ritual",
+      "action": "scene",
+      "index": 1
+    },
+    "3": {
+      "label": "After Hours",
+      "action": "scene",
+      "index": 2
+    },
+    "b": {
+      "label": "Next scene",
+      "action": "nextScene"
+    },
+    "g": {
+      "label": "Toggle rain",
+      "action": "toggleLayer",
+      "index": 2
+    },
+    "r": {
+      "label": "Toggle rings",
+      "action": "toggleLayer",
+      "index": 3
+    },
+    "a": {
+      "label": "Bass pulse",
+      "action": "pulse"
+    },
+    "y": {
+      "label": "Glitch",
+      "action": "glitch"
+    },
+    "z": {
+      "label": "Drip drip",
+      "action": "caption",
+      "text": "DRIP DRIP"
+    },
+    "x": {
+      "label": "Bass drop",
+      "action": "caption",
+      "text": "BASS DROP"
+    },
+    "v": {
+      "label": "Reset stage",
+      "action": "clear"
+    }
+  }
+}

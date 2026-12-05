@@ -1,0 +1,741 @@
+{
+  "version": 4,
+  "packId": "aerovista-final-boss",
+  "packVersion": "1.0.0",
+  "sampleAssets": [],
+  "timing": {
+    "estimated": true,
+    "bpm": 144,
+    "bars": 112,
+    "referenceSeconds": 186.667,
+    "scaledSeconds": 186.667,
+    "title": "FINAL BOSS — FINAL FORM",
+    "sections": [
+      {
+        "label": "Reboot / seven forces",
+        "time": 0
+      },
+      {
+        "label": "Final round / hook",
+        "time": 20
+      },
+      {
+        "label": "Verse 1",
+        "time": 40
+      },
+      {
+        "label": "Counter / build chant",
+        "time": 66.667
+      },
+      {
+        "label": "Verse 2",
+        "time": 80
+      },
+      {
+        "label": "Power charge",
+        "time": 113.333
+      },
+      {
+        "label": "Seven-hit combo",
+        "time": 133.333
+      },
+      {
+        "label": "Victory hook",
+        "time": 146.667
+      },
+      {
+        "label": "High score / tutorial loop",
+        "time": 173.333
+      }
+    ]
+  },
+  "cues": [
+    {
+      "time": 0,
+      "key": "b"
+    },
+    {
+      "time": 0,
+      "key": "fx1",
+      "fx": {
+        "type": "scan",
+        "label": "scan",
+        "color": "#64e5ed",
+        "duration": 2,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1201
+    },
+    {
+      "time": 3.333,
+      "key": "a"
+    },
+    {
+      "time": 3.333,
+      "key": "fx1",
+      "fx": {
+        "type": "flare",
+        "label": "flare",
+        "color": "#64e5ed",
+        "duration": 0.8,
+        "intensity": 0.5,
+        "text": "AEROVISTA"
+      },
+      "seed": 1202
+    },
+    {
+      "time": 5,
+      "key": "s"
+    },
+    {
+      "time": 5,
+      "key": "fx1",
+      "fx": {
+        "type": "flare",
+        "label": "flare",
+        "color": "#ba92fa",
+        "duration": 0.8,
+        "intensity": 0.5,
+        "text": "AEROVISTA"
+      },
+      "seed": 1203
+    },
+    {
+      "time": 6.667,
+      "key": "d"
+    },
+    {
+      "time": 6.667,
+      "key": "fx1",
+      "fx": {
+        "type": "flare",
+        "label": "flare",
+        "color": "#f27481",
+        "duration": 0.8,
+        "intensity": 0.5,
+        "text": "AEROVISTA"
+      },
+      "seed": 1204
+    },
+    {
+      "time": 8.333,
+      "key": "g"
+    },
+    {
+      "time": 8.333,
+      "key": "fx1",
+      "fx": {
+        "type": "flare",
+        "label": "flare",
+        "color": "#f7c66a",
+        "duration": 0.8,
+        "intensity": 0.5,
+        "text": "AEROVISTA"
+      },
+      "seed": 1205
+    },
+    {
+      "time": 10,
+      "key": "h"
+    },
+    {
+      "time": 10,
+      "key": "fx1",
+      "fx": {
+        "type": "flare",
+        "label": "flare",
+        "color": "#8ee3b1",
+        "duration": 0.8,
+        "intensity": 0.5,
+        "text": "AEROVISTA"
+      },
+      "seed": 1206
+    },
+    {
+      "time": 11.667,
+      "key": "j"
+    },
+    {
+      "time": 11.667,
+      "key": "fx1",
+      "fx": {
+        "type": "flare",
+        "label": "flare",
+        "color": "#85baff",
+        "duration": 0.8,
+        "intensity": 0.5,
+        "text": "AEROVISTA"
+      },
+      "seed": 1207
+    },
+    {
+      "time": 13.333,
+      "key": "k"
+    },
+    {
+      "time": 13.333,
+      "key": "fx1",
+      "fx": {
+        "type": "flare",
+        "label": "flare",
+        "color": "#e5e4ef",
+        "duration": 0.8,
+        "intensity": 0.5,
+        "text": "AEROVISTA"
+      },
+      "seed": 1208
+    },
+    {
+      "time": 15,
+      "key": "n"
+    },
+    {
+      "time": 16.667,
+      "key": "p"
+    },
+    {
+      "time": 16.667,
+      "key": "fx1",
+      "fx": {
+        "type": "shockwave",
+        "label": "shockwave",
+        "color": "#f3c573",
+        "duration": 2,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1209
+    },
+    {
+      "time": 20,
+      "key": "4"
+    },
+    {
+      "time": 20.833,
+      "key": "5"
+    },
+    {
+      "time": 21.667,
+      "key": "z"
+    },
+    {
+      "time": 22.5,
+      "key": "x"
+    },
+    {
+      "time": 23.333,
+      "key": "q"
+    },
+    {
+      "time": 24.167,
+      "key": "w"
+    },
+    {
+      "time": 25,
+      "key": "5"
+    },
+    {
+      "time": 26.667,
+      "key": "r"
+    },
+    {
+      "time": 28.333,
+      "key": "s"
+    },
+    {
+      "time": 30,
+      "key": "a"
+    },
+    {
+      "time": 31.667,
+      "key": "u"
+    },
+    {
+      "time": 33.333,
+      "key": "c"
+    },
+    {
+      "time": 33.75,
+      "key": "fx1",
+      "fx": {
+        "type": "shockwave",
+        "label": "shockwave",
+        "color": "#f3c573",
+        "duration": 1.2,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1210
+    },
+    {
+      "time": 43.333,
+      "key": "q"
+    },
+    {
+      "time": 44.167,
+      "key": "w"
+    },
+    {
+      "time": 46.667,
+      "key": "e"
+    },
+    {
+      "time": 46.667,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#f3c573",
+        "duration": 1,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1211
+    },
+    {
+      "time": 50,
+      "key": "q"
+    },
+    {
+      "time": 50.833,
+      "key": "w"
+    },
+    {
+      "time": 53.333,
+      "key": "e"
+    },
+    {
+      "time": 53.333,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#f3c573",
+        "duration": 1,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1212
+    },
+    {
+      "time": 56.667,
+      "key": "q"
+    },
+    {
+      "time": 57.5,
+      "key": "w"
+    },
+    {
+      "time": 60,
+      "key": "e"
+    },
+    {
+      "time": 60,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#f3c573",
+        "duration": 1,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1213
+    },
+    {
+      "time": 63.333,
+      "key": "q"
+    },
+    {
+      "time": 64.167,
+      "key": "w"
+    },
+    {
+      "time": 66.667,
+      "key": "e"
+    },
+    {
+      "time": 66.667,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#f3c573",
+        "duration": 1,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1214
+    },
+    {
+      "time": 66.667,
+      "key": "e"
+    },
+    {
+      "time": 67.5,
+      "key": "r"
+    },
+    {
+      "time": 68.333,
+      "key": "z"
+    },
+    {
+      "time": 69.167,
+      "key": "x"
+    },
+    {
+      "time": 70,
+      "key": "q"
+    },
+    {
+      "time": 70.833,
+      "key": "w"
+    },
+    {
+      "time": 71.667,
+      "key": "5"
+    },
+    {
+      "time": 73.333,
+      "key": "r"
+    },
+    {
+      "time": 75,
+      "key": "s"
+    },
+    {
+      "time": 76.667,
+      "key": "a"
+    },
+    {
+      "time": 78.333,
+      "key": "u"
+    },
+    {
+      "time": 80,
+      "key": "c"
+    },
+    {
+      "time": 80.417,
+      "key": "fx1",
+      "fx": {
+        "type": "shockwave",
+        "label": "shockwave",
+        "color": "#f3c573",
+        "duration": 1.2,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1215
+    },
+    {
+      "time": 83.333,
+      "key": "i"
+    },
+    {
+      "time": 85,
+      "key": "o"
+    },
+    {
+      "time": 86.667,
+      "key": "r"
+    },
+    {
+      "time": 90,
+      "key": "i"
+    },
+    {
+      "time": 91.667,
+      "key": "o"
+    },
+    {
+      "time": 93.333,
+      "key": "r"
+    },
+    {
+      "time": 96.667,
+      "key": "i"
+    },
+    {
+      "time": 98.333,
+      "key": "o"
+    },
+    {
+      "time": 100,
+      "key": "r"
+    },
+    {
+      "time": 103.333,
+      "key": "i"
+    },
+    {
+      "time": 105,
+      "key": "o"
+    },
+    {
+      "time": 106.667,
+      "key": "r"
+    },
+    {
+      "time": 110,
+      "key": "i"
+    },
+    {
+      "time": 111.667,
+      "key": "o"
+    },
+    {
+      "time": 113.333,
+      "key": "r"
+    },
+    {
+      "time": 113.333,
+      "key": "l"
+    },
+    {
+      "time": 113.333,
+      "key": "fx1",
+      "fx": {
+        "type": "focus",
+        "label": "focus",
+        "color": "#f3c573",
+        "duration": 4,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1216
+    },
+    {
+      "time": 120,
+      "key": "u"
+    },
+    {
+      "time": 126.667,
+      "key": "l"
+    },
+    {
+      "time": 131.667,
+      "key": "t"
+    },
+    {
+      "time": 133.333,
+      "key": "a"
+    },
+    {
+      "time": 133.333,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#64e5ed",
+        "duration": 0.8,
+        "intensity": 0.8,
+        "text": "AEROVISTA"
+      },
+      "seed": 1217
+    },
+    {
+      "time": 134.167,
+      "key": "s"
+    },
+    {
+      "time": 134.167,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#ba92fa",
+        "duration": 0.8,
+        "intensity": 0.8,
+        "text": "AEROVISTA"
+      },
+      "seed": 1218
+    },
+    {
+      "time": 135,
+      "key": "d"
+    },
+    {
+      "time": 135,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#f27481",
+        "duration": 0.8,
+        "intensity": 0.8,
+        "text": "AEROVISTA"
+      },
+      "seed": 1219
+    },
+    {
+      "time": 135.833,
+      "key": "g"
+    },
+    {
+      "time": 135.833,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#f7c66a",
+        "duration": 0.8,
+        "intensity": 0.8,
+        "text": "AEROVISTA"
+      },
+      "seed": 1220
+    },
+    {
+      "time": 136.667,
+      "key": "h"
+    },
+    {
+      "time": 136.667,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#8ee3b1",
+        "duration": 0.8,
+        "intensity": 0.8,
+        "text": "AEROVISTA"
+      },
+      "seed": 1221
+    },
+    {
+      "time": 137.5,
+      "key": "j"
+    },
+    {
+      "time": 137.5,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#85baff",
+        "duration": 0.8,
+        "intensity": 0.8,
+        "text": "AEROVISTA"
+      },
+      "seed": 1222
+    },
+    {
+      "time": 138.333,
+      "key": "k"
+    },
+    {
+      "time": 138.333,
+      "key": "fx1",
+      "fx": {
+        "type": "impact",
+        "label": "impact",
+        "color": "#e5e4ef",
+        "duration": 0.8,
+        "intensity": 0.8,
+        "text": "AEROVISTA"
+      },
+      "seed": 1223
+    },
+    {
+      "time": 140,
+      "key": "c"
+    },
+    {
+      "time": 140,
+      "key": "fx1",
+      "fx": {
+        "type": "shockwave",
+        "label": "shockwave",
+        "color": "#f3c573",
+        "duration": 2.5,
+        "intensity": 0.9,
+        "text": "AEROVISTA"
+      },
+      "seed": 1224
+    },
+    {
+      "time": 143.333,
+      "key": "7"
+    },
+    {
+      "time": 145,
+      "key": "6"
+    },
+    {
+      "time": 145,
+      "key": "fx1",
+      "fx": {
+        "type": "flare",
+        "label": "flare",
+        "color": "#f3c573",
+        "duration": 1.5,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1225
+    },
+    {
+      "time": 146.667,
+      "key": "8"
+    },
+    {
+      "time": 148.333,
+      "key": "z"
+    },
+    {
+      "time": 149.167,
+      "key": "x"
+    },
+    {
+      "time": 151.667,
+      "key": "c"
+    },
+    {
+      "time": 156.667,
+      "key": "n"
+    },
+    {
+      "time": 161.667,
+      "key": "u"
+    },
+    {
+      "time": 163.333,
+      "key": "fx1",
+      "fx": {
+        "type": "confetti",
+        "label": "confetti",
+        "color": "#f3c573",
+        "duration": 4,
+        "intensity": 0.65,
+        "text": "AEROVISTA"
+      },
+      "seed": 1226
+    },
+    {
+      "time": 173.333,
+      "key": "8"
+    },
+    {
+      "time": 180,
+      "key": "v"
+    },
+    {
+      "time": 180,
+      "key": "fx1",
+      "fx": {
+        "type": "letterbox",
+        "label": "letterbox",
+        "color": "#080910",
+        "duration": 3,
+        "intensity": 0.75,
+        "text": "AEROVISTA"
+      },
+      "seed": 1227
+    },
+    {
+      "time": 185,
+      "key": "1"
+    }
+  ]
+}

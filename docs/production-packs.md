@@ -1,0 +1,14 @@
+# StageDeck production packs — API v1/v2
+
+The permanent engine owns audio, playback, keyboard events, cue timing, capture, and project files. A production pack owns a visual scene graph and pad actions. Existing arcade/ritual/signal rendering remains the legacy built-in adapter; full extraction of the arcade renderer and Director timeline is a later migration.
+
+## Use
+Download a JSON example from `packs/`, open StageDeck and import it in Production plugins. Select another production when desired. The preview and capture canvas are the same 1920×1080 output. Imported pack manifests are embedded in project JSON for portability; reload the song separately. The current registry persists fitting imported packs in browser localStorage; oversize or quota-failed packs may be session-only. Export a project or pack to make it portable. Switching production clears cues after confirmation to avoid replaying the wrong keys. Save the project first. Unassigned pads are disabled. API v1 is procedural. API v2 adds embedded PNG/JPEG/WebP and sprite/kinetic layers; no remote URLs, executable scripts, video or audio sample layers.
+
+## Contract
+`kind: "stagepack"`, `apiVersion: 1`, unique kebab-case `id`, semantic `version`, name, description, layers (1–16), scenes (1–12), pads keyed by existing performance keys. Layers support gradient, stars, rain, rings, wave, bars, silhouette and text. Colors are six-digit hex; opacity 0–1, speed 0–4, count 1–160, scale .25–3. Scenes specify background and accent, caption and ordered layer indices. Actions: pulse, caption, nextScene, scene, toggleLayer, clear, glitch. All input is normalized and validated before use, 8 MiB maximum standalone import. Pack-specific cues use key/time internally. Standalone cue exports wrap them with version, pack ID and pack version; mismatched imports are rejected. Embedded project manifests supply interpretation. The renderer uses song time so paused visuals freeze, unlike legacy free-running scenes.
+
+## Future SDK
+Separate stable semantic action IDs from keys; version cue schemas; support mixed packs via explicit scene tracks; extend embedded raster support with video and validated archive/local blob storage; allow first-party reviewed renderer modules behind a bounded interface. Untrusted code plugins would require isolated execution and capability restrictions, not eval or script injection. Director timeline, beat offset and waveform preview exist; MIDI and independent program/preview remain planned. No claim of full sandboxing for arbitrary JavaScript is made.
+
+See [current file format reference](FILE-FORMATS.md) and [multimedia](multimedia-packs.md) for API v2.

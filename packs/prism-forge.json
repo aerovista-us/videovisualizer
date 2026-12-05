@@ -1,0 +1,290 @@
+{
+  "kind": "stagepack",
+  "apiVersion": 3,
+  "id": "prism-forge",
+  "version": "1.0.0",
+  "name": "Prism Forge",
+  "description": "Cinematic neon geometry, hypnotic radial energy, laser architecture and crystalline transitions.",
+  "assets": [],
+  "layers": [
+    {
+      "type": "tunnel",
+      "color": "#70e9ff",
+      "opacity": 0.68,
+      "count": 12,
+      "speed": 1,
+      "scale": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "detail": 0.5,
+      "reactivity": 1,
+      "blend": "source-over",
+      "motion": "drift",
+      "accent": "#ffffff"
+    },
+    {
+      "type": "laser",
+      "color": "#f4ba66",
+      "opacity": 0.45,
+      "count": 9,
+      "speed": 1,
+      "scale": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "detail": 0.5,
+      "reactivity": 1,
+      "blend": "source-over",
+      "motion": "drift",
+      "accent": "#ffffff"
+    },
+    {
+      "type": "grid",
+      "color": "#65dce9",
+      "opacity": 0.55,
+      "count": 16,
+      "speed": 1,
+      "scale": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "detail": 0.5,
+      "reactivity": 1,
+      "blend": "source-over",
+      "motion": "drift",
+      "accent": "#ffffff"
+    },
+    {
+      "type": "orbital",
+      "color": "#b6a4ff",
+      "opacity": 0.85,
+      "count": 72,
+      "speed": 1,
+      "scale": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "detail": 0.5,
+      "reactivity": 1,
+      "blend": "source-over",
+      "motion": "drift",
+      "accent": "#ffffff"
+    },
+    {
+      "type": "equalizer",
+      "color": "#69f0c4",
+      "opacity": 0.85,
+      "count": 48,
+      "speed": 1,
+      "scale": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "detail": 0.5,
+      "reactivity": 1,
+      "blend": "source-over",
+      "motion": "drift",
+      "accent": "#ffffff"
+    },
+    {
+      "type": "nebula",
+      "color": "#694cc7",
+      "opacity": 0.5,
+      "count": 6,
+      "speed": 1,
+      "scale": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "detail": 0.5,
+      "reactivity": 1,
+      "blend": "source-over",
+      "motion": "drift",
+      "accent": "#ffffff"
+    },
+    {
+      "type": "shards",
+      "color": "#e8c18a",
+      "opacity": 0.7,
+      "count": 28,
+      "speed": 1,
+      "scale": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "detail": 0.5,
+      "reactivity": 1,
+      "blend": "source-over",
+      "motion": "drift",
+      "accent": "#ffffff"
+    },
+    {
+      "type": "frame",
+      "color": "#e4c17d",
+      "opacity": 0.85,
+      "count": 4,
+      "speed": 1,
+      "scale": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "detail": 0.5,
+      "reactivity": 1,
+      "blend": "source-over",
+      "motion": "drift",
+      "accent": "#ffffff"
+    },
+    {
+      "type": "spectrum",
+      "color": "#4ed4fa",
+      "opacity": 0.7,
+      "count": 5,
+      "speed": 1,
+      "scale": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "detail": 0.5,
+      "reactivity": 1,
+      "blend": "source-over",
+      "motion": "drift",
+      "accent": "#ffffff"
+    },
+    {
+      "type": "glyphs",
+      "color": "#9ce7a0",
+      "opacity": 0.6,
+      "count": 40,
+      "speed": 1,
+      "scale": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "detail": 0.5,
+      "reactivity": 1,
+      "blend": "source-over",
+      "motion": "drift",
+      "accent": "#ffffff"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Ignition",
+      "background": "#090e1a",
+      "accent": "#f0c477",
+      "caption": "PRISM FORGE",
+      "layers": [
+        5,
+        2,
+        0,
+        3,
+        7
+      ]
+    },
+    {
+      "name": "Energy chamber",
+      "background": "#0a1222",
+      "accent": "#70edff",
+      "caption": "",
+      "layers": [
+        5,
+        1,
+        4,
+        8,
+        7
+      ]
+    },
+    {
+      "name": "Signal storm",
+      "background": "#130d20",
+      "accent": "#cfacff",
+      "caption": "SIGNAL STORM",
+      "layers": [
+        0,
+        6,
+        9,
+        8,
+        7
+      ]
+    }
+  ],
+  "pads": {
+    "1": {
+      "label": "Ignition",
+      "action": "scene",
+      "index": 0
+    },
+    "2": {
+      "label": "Energy chamber",
+      "action": "scene",
+      "index": 1
+    },
+    "3": {
+      "label": "Signal storm",
+      "action": "scene",
+      "index": 2
+    },
+    "a": {
+      "label": "Pulse",
+      "action": "pulse"
+    },
+    "g": {
+      "label": "Laser fan",
+      "action": "toggleLayer",
+      "index": 1
+    },
+    "r": {
+      "label": "Radial equalizer",
+      "action": "toggleLayer",
+      "index": 4
+    },
+    "q": {
+      "label": "Orbitals",
+      "action": "toggleLayer",
+      "index": 3
+    },
+    "s": {
+      "label": "Shards",
+      "action": "toggleLayer",
+      "index": 6
+    },
+    "z": {
+      "label": "PRISM",
+      "action": "caption",
+      "text": "PRISM FORGE"
+    },
+    "y": {
+      "label": "Glitch",
+      "action": "glitch"
+    },
+    "b": {
+      "label": "Next scene",
+      "action": "nextScene"
+    },
+    "v": {
+      "label": "Reset",
+      "action": "clear"
+    }
+  }
+}
