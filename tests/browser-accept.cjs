@@ -88,7 +88,7 @@ async function main(){
  const click=async(p,modifiers=0)=>{await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,modifiers,...p});await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',buttons:0,clickCount:1,modifiers,...p})};
  const drag=async(a,b,modifiers=0)=>{await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,modifiers,...a});await call('Input.dispatchMouseEvent',{type:'mouseMoved',button:'left',buttons:1,modifiers,...b});await sleep(120);await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',buttons:0,clickCount:1,modifiers,...b});await sleep(120)};
  let marks=await ev("tlView.markers.map(m=>({x:m.x,y:m.y}))");
- await drag(await point(marks[0].x-12,76),await point(marks[2].x+12,190));
+ await drag(await point(marks[0].x-12,76),await point(marks[2].x+12,230));
  assert.equal(await ev('tlSelection.size'),3);assert.deepEqual(await ev('selectedCues().map(c=>c.time)'),[20,30,40]);console.log('PASS actual mouse marquee across scene, FX and title lanes');
  await click(await point(marks[3].x,marks[3].y+12),8);assert.equal(await ev('tlSelection.size'),4);
  await click(await point(marks[3].x,marks[3].y+12),8);assert.equal(await ev('tlSelection.size'),3);console.log('PASS actual Shift-click adds and removes selection');
