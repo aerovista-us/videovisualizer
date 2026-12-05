@@ -82,3 +82,5 @@ Limits are implementation bounds, not proof of safe browser memory use. No binar
 
 ## V0.6 sample increment
 Project exports v3 (reads v1–v3), cue exports v4 (reads older matching formats). Sample assets embedded once per project/cue envelope, slots and cue snapshots reference immutable asset IDs. See [SampleDeck](sampledeck.md) for details. These supersede earlier write-version tables.
+
+Project v3 also includes `macros`, up to 32 named groups, each scoped to pack ID/version with 1–256 validated relative cues spanning up to 120 seconds. Expanded groups are ordinary independent cues; standalone cue envelopes do not carry the macro library. Sample assets retained for macros. Capture max buffered chunks 512 MiB; abort on budget failure.

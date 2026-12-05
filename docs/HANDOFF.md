@@ -57,3 +57,6 @@ Repository docs, exact baseline, operational instructions, contracts, test comma
 
 ## Post-handoff application increment: V0.5.1
 The timeline now has an authoring picker, exact-time/click placement, repeat on configured beat grid, drag, selected cue inspector, FX snapshot edits, one-level undo and Preview sequence. See [timeline authoring](timeline-authoring.md). Seven module suites now exist; the new timeline and integrated UI were exercised in an adapted JS simulation. Real browser and release assurance remain open. The original baseline above is historical; fetch latest branch head before continuing.
+
+## V0.6 SampleDeck increment
+Application commits 7e30a6b and fa8a463 add audio sample slots, shared master mix, audio FX lane, project v3/cue v4, project-local reusable macros, capture lifecycle, and audio/visual cue integration. Subsequent project import patch validates/decode-prepares sample and pack assets before committing the candidate. See [SampleDeck](sampledeck.md). Nine module tests now exist. Simulated combined workflow passed. No actual audio codec, recording, browser or OBS evidence; main unchanged. Continue release acceptance before V1 promotion.

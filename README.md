@@ -46,7 +46,7 @@ Five declarative packs are bundled: Rain Ritual, Subfrequency, Midnight Memphis,
 Choose a production action or FX slot, add at an exact time/playhead, or click Place on timeline. Repeat on a beat interval, select/drag markers, edit individual FX and undo an edit. See [timeline authoring](docs/timeline-authoring.md).
 
 ## SampleDeck
-See [SampleDeck](docs/sampledeck.md) for local sample import, trims, timeline scheduling and format migration.
+See [SampleDeck](docs/sampledeck.md) for local sample import, trims, timeline scheduling, reusable cue-range macros, capture lifecycle and format migration.
 
 ## Tests
 Node.js is only needed for developer tests (use Node 22 LTS-compatible tooling). Run from the repository root:
@@ -59,6 +59,7 @@ node tests/multimedia-demo.test.cjs
 node tests/stage-fx.test.cjs
 node tests/stage-timeline.test.cjs
 node tests/stage-samples.test.cjs
+node tests/macros-capture.test.cjs
 ```
 These are module tests using simulated canvas/image interfaces, not real browser or recorder acceptance. There is no checked-in CI workflow yet. Do not claim production readiness from these tests alone.
 
