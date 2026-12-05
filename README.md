@@ -8,6 +8,9 @@ Open `index.html` locally with the `assets` directory alongside it, or serve the
 - Original procedural artwork; no third-party game sprites, trademarks, or sound recordings bundled.
 - Existing Final Boss, Rain Ritual and Signal themes retained. New rigs and arenas render in the arcade theme.
 
+## Asset Lab
+Open `asset-lab.html` (linked from the studio). Browse fighters and arenas, loop animations, change facing, isolate layers, and export a transparent 768×768 fighter PNG, eight-frame horizontal sprite strip, 1920×1080 arena or scene PNG, and JSON metadata. The strip samples the active move window with a fixed ground anchor. Browser download and visual checks remain pending.
+
 ## New performance controls
 | Key | Action |
 |---|---|
