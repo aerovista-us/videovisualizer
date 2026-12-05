@@ -1,0 +1,56 @@
+# StageDeck developer handoff
+**AeroVista LLC / EchoVerse Audio · V0.5 FX Preview**  
+**Handoff date:** 2026-12-04 Pacific / 2026-12-05 UTC  
+**Audience:** next engineer, coding agent, release operator and founder.
+
+## 1. Release anchor and decision
+
+| Field | Verified state before documentation commit |
+|---|---|
+| Repository | https://github.com/aerovista-us/videovisualizer |
+| Candidate branch | feature/stagedeck-v02-arcade-expansion |
+| Last application implementation | e1843840ceba70f55ca05e6dc9c3d065ecdd3a6c |
+| main | b020550f8cdbf5ebb858d9c115ec5387a2636ce3 |
+| PR | #1, open, draft, unmerged |
+| Deployment | Not established/verified |
+| Validation | Source audit, JS compilation, six test scripts in adapted JS harness; earlier simulated integration tests |
+| Release decision | HOLD production merge; real browser, capture, media and rehearsal gates open |
+
+The branch name is historical; it now includes V0.5. This handoff is a docs-only successor to the implementation anchor. Re-read live branch/PR before modifying or merging; do not force-reset main or assume mergeability. The PR snapshot reported mergeable=false; draft status and actual mergeability must be reconciled through GitHub. No production URL, final audio or actual device benchmark was provided.
+
+## 2. Product definition
+StageDeck turns a web page into a performable music-video stage. The operator plays local audio and triggers scene/effect changes on the beat, records timestamps, then replays and captures a take. Preserve a single generic engine with interchangeable production packs, asset layers and universal FX. A pack may change all visual identity and performance labels; it is not just a skin. Final Boss is the original arcade use case, not the product boundary.
+
+Design constraints: local-first, no required subscriptions/accounts/network, original art or licensed user assets, 1080p program canvas, portable JSON, explicit validation, no arbitrary JavaScript from imported packs, safe migration and no silent cross-production cue interpretation. Actual output is browser dependent, not a guaranteed encoding pipeline.
+
+## 3. Current inventory
+- Director: local song, silent rehearsal clock (220s fallback), play/pause, loop, seek, BPM, offset, subdivision, waveform peak overview, scene/effect/title lanes, cue edits and replay, fullscreen, silent mirrored program window, MediaRecorder capture.
+- Legacy arcade: five original articulated fighters, four arenas, camera modes, 32 production controls, boss reveals and special moves; legacy Ritual/Signal retained.
+- Production API v1/v2: five installed example packs, scenes/layers/pad actions; 24 custom packs and 2 MiB serialized browser library; bounded image/sprite/kinetic layers. API v2 packs include embedded raster assets.
+- Workshop: no-code clone/import, edit scenes, layer order, geometry, media and pad mapping; export JSON. Drafts in memory.
+- Asset Lab: animated rigs and arenas; 768×768 fighter PNG, 6144×768 eight-frame strip, 1920×1080 arena/scene, JSON manifest.
+- FX: ten effect types and eight slots (Shift+digits), user parameters, FX bank interchange, snapshot cues and seeded replay.
+- Formats: project v2 (v1 read support); cues v3 (matching v2 and legacy arrays read support); pack API 1/2; FX bank API 1.
+- Not yet implemented: SampleDeck, video layers, archives, ID-based cue semantics, true separate preview/program, automated beat/lyrics, MIDI, production deployment.
+
+## 4. Read in this order
+1. [Operator guide](OPERATOR-GUIDE.md) — understand actual workflow and all key bindings.
+2. [Architecture](ARCHITECTURE.md) — understand modules and data flow before editing.
+3. [File formats](FILE-FORMATS.md) — preserve compatibility and validation.
+4. [Release acceptance](RELEASE-ACCEPTANCE.md) — execute outstanding gates and document actual evidence.
+5. [Roadmap](ROADMAP.md) — prioritized corrective work and next feature slice.
+
+## 5. First work session
+- Fetch latest branch and main; record exact SHA, PR state, diff, and existing worktree changes.
+- Start static server; run all six native Node tests and syntax checks. Do not mistake prior JS harness results for native Node or browser runs.
+- Perform release smoke on Windows Edge or Chrome with user-owned audio. Capture screenshots of Director, Workshop, Asset Lab, Final Boss and Neon Transit. Record browser version, OS, hardware, console errors, frame timing, actual output file codecs/dimensions/duration/audio.
+- Reproduce and fix P0 risks in RELEASE-ACCEPTANCE; add tests. Keep existing formats readable; validate before mutation.
+- Rehearse Final Boss when the actual track is available; demo timestamps are illustrative. Confirm user can perform and capture a usable video.
+- Update PR with factual evidence. No merge/deployment until gates are approved.
+
+## 6. Ready-to-copy task for the next agent
+
+> Continue EchoVerse StageDeck in aerovista-us/videovisualizer on feature/stagedeck-v02-arcade-expansion (PR #1). Read docs/HANDOFF.md, ARCHITECTURE.md, FILE-FORMATS.md, RELEASE-ACCEPTANCE.md and ROADMAP.md. Verify current branch head and main; preserve user changes. Run native Node suites and actual browser acceptance first; report failures and fix root causes with regression tests. Retain V0.1–V0.5 project compatibility, existing 32 production slots and eight FX slots, local-only data handling and 1080p capture. Do not execute arbitrary imported code, use unlicensed game assets, overwrite stored work silently, or claim live acceptance without evidence. Prioritize capture/replay safety and stable state, then implement SampleDeck as a bounded shared audio bus with sample snapshots and cue scheduling. Make one coherent vertical slice, commit to the candidate branch with a compare-and-set/normal fast-forward, update release evidence, and stop before merge unless explicitly authorized and acceptance passes.
+
+## 7. Definition of a completed handoff
+Repository docs, exact baseline, operational instructions, contracts, test commands, evidence limitations, known risks, owner-ready acceptance criteria, and ordered next work are recorded. This is an engineering transfer, not a declaration of production completion.

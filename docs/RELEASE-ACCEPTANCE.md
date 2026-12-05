@@ -1,0 +1,74 @@
+# Release acceptance and evidence — V0.5
+**Baseline application commit:** e1843840ceba70f55ca05e6dc9c3d065ecdd3a6c  
+**Decision:** HOLD (candidate only). Real browser/device acceptance not performed in this documentation pass.
+
+## Verified in this handoff
+On the pinned application commit, the six repository test sources were executed in a JavaScript isolate with CommonJS and assert adapters. All six passed; nine scripts compiled (six JS modules + three inline page scripts). This is a repeatable logic/source check, **not native Node, actual browser or real codec evidence**. Historical development turns also reported simulated DOM/canvas integration passes for controls, project restore, cue replay, pack persistence, Workshop edits, multimedia and FX snapshots. No physical browser screenshot, finished music-video output or native CI run has been supplied.
+
+| Test file | Scope | Handoff result |
+|---|---|---|
+| arcade-pack.test.cjs | 4 arenas, 70 rig/move/side cases, 7 effects; 25,910 draw calls | PASS adapted harness |
+| director.test.cjs | library, grid snap, peaks | PASS adapted harness |
+| stage-plugins.test.cjs | manifest validation, pad actions | PASS adapted harness |
+| stage-media.test.cjs | media schema, frame index/crop, invalid input | PASS adapted harness |
+| multimedia-demo.test.cjs | sample pack, image doubles, persistence overflow | PASS adapted harness |
+| stage-fx.test.cjs | 10 FX types, timing, reconstruction | PASS adapted harness |
+
+## Native commands (must run before release)
+```sh
+node --version
+node tests/arcade-pack.test.cjs
+node tests/director.test.cjs
+node tests/stage-plugins.test.cjs
+node tests/stage-media.test.cjs
+node tests/multimedia-demo.test.cjs
+node tests/stage-fx.test.cjs
+node --check assets/arcade-pack.js
+node --check assets/stage-media.js
+node --check assets/stage-plugins.js
+node --check assets/builtin-packs.js
+node --check assets/director.js
+node --check assets/stage-fx.js
+```
+No workflow currently checked in; add reproducible CI with native Node and browser tests in a separate reviewed change. Record command outputs, exit codes, exact commit, date and environment.
+
+## Real-device gate matrix (all pending)
+| ID | Acceptance procedure | Required evidence |
+|---|---|---|
+| R01 | Load all 3 pages on current Edge/Chrome, reload, inspect Console/Network | 3 screenshots, zero uncaught errors, script paths loaded |
+| R02 | All 32 legacy pads, Shift+1–8, fullscreen, rounds, moves, arena/camera, custom images | checklist plus recording/screenshots, no clipped HUD |
+| R03 | Five built-in packs, Neon Transit real raster decode and sprite frames; malformed/remote media rejection | real PNG inspection, screenshots, console |
+| R04 | Asset Lab five exports; verify transparent PNG, exact dimensions, strip cell bounds | file metadata and image inspection |
+| R05 | Workshop create/clone/import/edit/export then Director import; duplicate ID, invalid grid, quota warning, reload | project/pack fixtures, screenshots |
+| R06 | Play actual MP3/WAV; waveform, pause/resume, seek forward/back, loop and stop; BPM snap and offset | logs plus real audio/video timeline |
+| R07 | Record normal + FX cues; edit bank after take, save/reopen, v1/v2 project and v2/v3 cues, reject mismatch | exact fixture roundtrip and playback comparison |
+| R08 | Save project A; change production confirm/cancel, open project B, reload correct song; no silent cue loss | two fixtures, state comparison |
+| R09 | Built-in recording 30s, 3–5 min, stop and error paths; capture while song loaded; examine output | playable file, dimensions, frame rate, audio track, duration, drift |
+| R10 | Program popup on second display, close/reopen, OBS window capture + audio route | OBS sample clip and notes |
+| R11 | Low-motion/flash defaults, repeated/overlapping FX, performance stress, memory and tab visibility | frame timing, RAM, no crash; safety review |
+| R12 | Final Boss rehearsal with actual song and desired ROUND TWO/PERFECT timings | approved take/project/cues; founder sign-off |
+
+Suggested target (not yet measured): stable 1080p/30fps output, no sustained dropped frames, <=100ms visual/audio alignment on the reference Windows device, no uncaught exceptions, playback/capture resource cleanup. Define actual hardware and tolerance with operator before declaring pass.
+
+## Known risks and corrective backlog (source inspection, not reproduced bugs)
+| Priority | Risk | Acceptance fix |
+|---|---|---|
+| P0 | Recorder error handler only notifies; failed start or stop may leave tracks/buttons/state inconsistent; async capture start can race | single capture state machine, cleanup finally/error, guard double start, tests + real recording |
+| P0 | Async project/pack/file operations can complete after user changes state; import should be transactional; prior song replacement with cues may create wrong timing | operation generations, validate/decode before commit, explicit confirmation/identity, preserve last valid state |
+| P0 | Real browser raster/audio/capture, popup and OBS not tested; no guaranteed output codec | R01–R12 evidence before promotion |
+| P1 | Legacy cue replay uses wall clock and randomness; seek intentionally clears transient effects; not frame-exact deterministic | separate transport clock, seeded render state, deterministic tests for applicable modes |
+| P1 | Embedded pack with same ID as installed but different version can show ambiguous registry selection; normal cues bind physical keys | explicit identity/version handling and stable action IDs |
+| P1 | Large image decoding checks dimensions only after decode; animated PNG/WebP not explicitly rejected; legacy SVG artwork policy broader | preflight headers/dimensions where feasible, reject unsupported animation, unify media policy, negative tests |
+| P1 | Reduced motion/flash does not cover every plugin/legacy effect; repeated FX overlays may still be intense | centralized bounded compositor and safety acceptance; warn operator |
+| P1 | Waveform decode and recording buffer use memory, long capture unbounded, 10k cues scanned per frame | budgets, indexed scheduler, long-take memory test, chunk/stream strategy |
+| P1 | Projects/Workshop drafts manually exported, 2 MiB library quota, no binary store | IndexedDB migration with backup and transactional validation |
+| P2 | Inline controller growing, builtins duplicated, no formal CI/browser test runner, no confirmed repository license | module extraction, fixture generation, CI, licensing decision |
+
+## Release sequence
+1. Record candidate SHA and main SHA, preserve existing changes. Check diff and GitHub review/mergeability; do not bypass branch rules.
+2. Native tests/CI and real-browser gates with artifacts; resolve P0 and document accepted lower-risk limitations.
+3. Founder/operator approval for actual take and release. Mark PR ready only after evidence; merge with normal protected process when authorized.
+4. Deploy static directory to approved AeroVista hosting after target confirmed. No deployment target or credential is assumed. Verify immutable commit, HTTP routes, MIME, cache consistency, offline/local workflows and rollback procedure.
+5. Record deployed SHA/URL and run smoke. Roll back by reverting/promoting previous verified static build, not force-pushing main. Retain projects/packs and original audio outside the site.
+
+Evidence template: date/time, commit, browser/OS/hardware, gate ID, steps, observed outcome, artifact/link, PASS/FAIL/BLOCKED, defect ID, tester, sign-off. Never replace an untested gate with a simulated pass.
