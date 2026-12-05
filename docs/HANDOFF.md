@@ -54,3 +54,6 @@ Design constraints: local-first, no required subscriptions/accounts/network, ori
 
 ## 7. Definition of a completed handoff
 Repository docs, exact baseline, operational instructions, contracts, test commands, evidence limitations, known risks, owner-ready acceptance criteria, and ordered next work are recorded. This is an engineering transfer, not a declaration of production completion.
+
+## Post-handoff application increment: V0.5.1
+The timeline now has an authoring picker, exact-time/click placement, repeat on configured beat grid, drag, selected cue inspector, FX snapshot edits, one-level undo and Preview sequence. See [timeline authoring](timeline-authoring.md). Seven module suites now exist; the new timeline and integrated UI were exercised in an adapted JS simulation. Real browser and release assurance remain open. The original baseline above is historical; fetch latest branch head before continuing.

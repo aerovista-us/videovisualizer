@@ -72,3 +72,6 @@ Suggested target (not yet measured): stable 1080p/30fps output, no sustained dro
 5. Record deployed SHA/URL and run smoke. Roll back by reverting/promoting previous verified static build, not force-pushing main. Retain projects/packs and original audio outside the site.
 
 Evidence template: date/time, commit, browser/OS/hardware, gate ID, steps, observed outcome, artifact/link, PASS/FAIL/BLOCKED, defect ID, tester, sign-off. Never replace an untested gate with a simulated pass.
+
+## V0.5.1 timeline authoring increment
+Application feature commit 9e2d3584745cce45ecc81742eddb5aae081fe0c6 adds a seventh module test, timeline placement/repeats, pointer drag, cue inspector, FX duration bars and binary cue dispatch. Subsequent patch adds one-click preview and exact-playhead replay. Adapted integration simulation passed exact/repeat insertion, snapshot editing, undo, drag, duplicate/delete, zero-time and later automatic dispatch, pack switching and cue v3 export. Real pointer events, actual audio timing and capture remain pending. Run `node tests/stage-timeline.test.cjs` in addition to the six prior suites. Extend R07 with click placement, fractional beat repeats, marker drag and exact-playhead restart. No merge approval granted.
