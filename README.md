@@ -1,4 +1,4 @@
-# EchoVerse StageDeck — V0.7.4 Multi-Cue Timeline
+# EchoVerse StageDeck — V0.7.5 Director Precision
 **EchoVerse Audio · An AeroVista LLC division**
 
 A local-first, keyboard-performed music-video studio. The stage is a 1920×1080 canvas; load a song, perform a visual world in time with the music, record the cues, refine the take, and capture the result. The permanent transport, sequencer and capture engine is separate from declarative production packs and reusable universal effects.
@@ -90,3 +90,6 @@ Box-select across cue lanes, Shift-click individual events, group drag with spac
 
 ## Local installation verification
 The V0.7.4 application payload at commit `3cdf948476c33daaeb88933ba1aafb17c92cb579` was installed into the existing shared StageDeck folder on December 5, 2026. All 59 files matched the release archive byte-for-byte; all 13 native test suites and the complete browser acceptance harness passed directly against that installation. The previous V0.5.1 installation was retained as a backup. The shared installation is a standalone static application, not a Git checkout. Subsequent local edits have not been rechecked. See [release acceptance](docs/RELEASE-ACCEPTANCE.md).
+
+## Director Precision (V0.7.5)
+Independent timeline panning, zoom up to 64×, follow playhead toggle, fit song, Ctrl/Cmd+wheel zoom around pointer, Shift+wheel pan, 40-step session cue undo/redo, and proportional section retiming. FX/sample durations remain unchanged. History is cleared on live recording, song/pack/project replacement and cue import; retained history protects referenced sample assets. See [timeline authoring](docs/timeline-authoring.md).
