@@ -60,3 +60,6 @@ The timeline now has an authoring picker, exact-time/click placement, repeat on 
 
 ## V0.6 SampleDeck increment
 Application commits 7e30a6b and fa8a463 add audio sample slots, shared master mix, audio FX lane, project v3/cue v4, project-local reusable macros, capture lifecycle, and audio/visual cue integration. Subsequent project import patch validates/decode-prepares sample and pack assets before committing the candidate. See [SampleDeck](sampledeck.md). Nine module tests now exist. Simulated combined workflow passed. No actual audio codec, recording, browser or OBS evidence; main unchanged. Continue release acceptance before V1 promotion.
+
+## V0.7 production library increment
+Named IndexedDB saves with complete songs and project payload, revision safeguards, recovery and full binary bundles implemented at 8d727d17030ed70bd21f461fb150104324acf2a4. All ten native Node tests passed on NXCore; actual Chromium storage, reload and bundle roundtrip plus short VP9/Opus capture passed. See [V0.7 browser evidence](V07-BROWSER-EVIDENCE.md) and [production library](production-library.md). No full release acceptance yet.

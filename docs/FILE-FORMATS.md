@@ -84,3 +84,6 @@ Limits are implementation bounds, not proof of safe browser memory use. No binar
 Project exports v3 (reads v1–v3), cue exports v4 (reads older matching formats). Sample assets embedded once per project/cue envelope, slots and cue snapshots reference immutable asset IDs. See [SampleDeck](sampledeck.md) for details. These supersede earlier write-version tables.
 
 Project v3 also includes `macros`, up to 32 named groups, each scoped to pack ID/version with 1–256 validated relative cues spanning up to 120 seconds. Expanded groups are ordinary independent cues; standalone cue envelopes do not carry the macro library. Sample assets retained for macros. Capture max buffered chunks 512 MiB; abort on budget failure.
+
+## V0.7 full production bundle
+.stagebundle: ASCII 8-byte magic STAGEB1 followed by newline, four-byte big-endian manifest length, UTF-8 JSON {version:1,project:<project envelope>,song:null or {name,type,size}}, followed by exactly size raw audio bytes. Project JSON format remains v3; cue format v4. No ZIP extraction or executable content. 90 MiB manifest, 100 MiB song; IndexedDB 40 entries, 512 MiB logical aggregate. See [production library](production-library.md).

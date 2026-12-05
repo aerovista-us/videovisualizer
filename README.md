@@ -69,3 +69,6 @@ These are module tests using simulated canvas/image interfaces, not real browser
 
 ## Data and rights
 Save projects and pack/FX exports outside browser storage. The song is not embedded in projects; retain the source audio separately. No commercial game sprites, original game sound recordings, or finished Final Boss audio are bundled. Use original or appropriately licensed assets and samples. A repository-wide license has not been confirmed or added; do not infer open-source redistribution rights from public visibility.
+
+## Browser regression
+Node 22 and an installed Chromium executable: `CHROMIUM_BIN=/path/to/chromium node tests/browser-accept.cjs` (PowerShell set `$env:CHROMIUM_BIN` separately). Uses fresh localhost origin and profile, synthetic WAV, library roundtrip and capture, with optional ffprobe inspection. See [V0.7 evidence](docs/V07-BROWSER-EVIDENCE.md). Keep the generated temporary artifacts only as test evidence.
