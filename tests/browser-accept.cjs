@@ -30,6 +30,22 @@ async function main(){
  for(let i=0;i<100&&!fs.readdirSync(downloads).some(x=>x.endsWith('.webm')||x.endsWith('.mp4'));i++)await sleep(100);
  const clip=fs.readdirSync(downloads).find(x=>x.endsWith('.webm')||x.endsWith('.mp4'));assert.ok(clip,'actual recording download');assert.ok(fs.statSync(path.join(downloads,clip)).size>10000,'recording data');
  const probe=require('node:child_process').spawnSync('ffprobe',['-v','error','-show_streams','-show_format','-of','json',path.join(downloads,clip)],{encoding:'utf8'});if(probe.status===0){const info=JSON.parse(probe.stdout),v=info.streams.find(x=>x.codec_type==='video'),a=info.streams.find(x=>x.codec_type==='audio');assert.ok(v&&a,'recording must have video and audio');assert.equal(v.width,1920);assert.equal(v.height,1080);console.log('PASS recording stream inspection',JSON.stringify({video:v.codec_name,audio:a.codec_name,width:v.width,height:v.height,duration:info.format.duration,bytes:info.format.size}))}else{console.log('BLOCKED ffprobe stream inspection; capture file exists',clip,fs.statSync(path.join(downloads,clip)).size)}
+ // Live effect recording: actual playback, real keyboard dispatch, overdub, snap and replay.
+ await ev("stop();window.confirm=()=>true; $('clearCues').onclick(); $('tlAction').value='3'; $('tlTime').value='0.4'; $('tlAdd').onclick(); $('loop').checked=false; $('snap').checked=false; $('liveRecord').click(); trigger('q')");
+ assert.equal(await ev('cues.length'),1);assert.equal(await ev('armed'),true);console.log('PASS armed but paused audition is not recorded');
+ await ev("togglePlay()");await wait("playing && pos()>0.55");
+ assert.equal(await ev('s.round'),2);assert.equal(await ev('cues.length'),1);console.log('PASS existing scheduled ROUND 2 fires while recording');
+ await call('Input.dispatchKeyEvent',{type:'keyDown',key:'q',code:'KeyQ',windowsVirtualKeyCode:81});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'q',code:'KeyQ',windowsVirtualKeyCode:81});
+ await wait("cues.some(c=>c.key==='q')");assert.equal(await ev('liveTake.status().count'),1);assert.ok(await ev("cues.find(c=>c.key==='q').time>=0.55 && cues.find(c=>c.key==='q').time<=pos()"));
+ await ev("$('snap').checked=true;project.bpm=60;project.beatOffset=0;project.beatDiv=1");
+ await wait("pos()>1.55 && pos()<1.92",3000);
+ await call('Input.dispatchKeyEvent',{type:'keyDown',key:'!',code:'Digit1',modifiers:8,windowsVirtualKeyCode:49});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'!',code:'Digit1',modifiers:8,windowsVirtualKeyCode:49});
+ await wait("cues.some(c=>c.key==='fx1')");assert.equal(await ev("cues.find(c=>c.key==='fx1').time"),2);assert.equal(await ev('liveTake.status().count'),2);
+ await ev("$('tlRecord').click()");assert.equal(await ev('armed'),false);assert.equal(await ev('playing'),true);await wait('pos()>2.15');assert.equal(await ev("fxEvents.filter(e=>e.fx.type==='lightning').length"),1);console.log('PASS real Q and Shift+1 recording, snapped FX fires once after disarming');
+ await ev("$('liveRecord').click();$('snap').checked=false;$('tlAction').value='sample1';$('liveFire').click()");await wait("cues.some(c=>c.sample)");assert.equal(await ev('liveTake.status().count'),1);console.log('PASS selected audio sample records while playing');
+ await ev("togglePlay()");await wait("!playing");const n=await ev('cues.length');await ev("trigger('w')");assert.equal(await ev('cues.length'),n);await ev("togglePlay()");await wait('playing');await ev("trigger('w')");assert.equal(await ev('cues.length'),n+1);console.log('PASS pause audition and resumed live recording');
+ await ev("stop()");assert.equal(await ev('armed'),false);assert.ok(await ev("!liveTake.skip(cues.find(c=>c.key==='fx1'))"));await ev("togglePlay()");await wait('pos()>2.1');assert.equal(await ev("fxEvents.filter(e=>e.fx.type==='lightning').length"),1);assert.equal(await ev('cues.length'),n+1);console.log('PASS reset replays saved cues without rerecording');
+ await ev("stop()");
  for(const p of ['asset-lab.html','pack-workshop.html']){await call('Page.navigate',{url:origin+'/'+p});await wait('document.readyState==="complete"');await sleep(500);assert.equal(await ev('document.querySelectorAll("canvas").length>0'),true);console.log('PASS '+p+' loaded')}
  assert.deepEqual(errors,[]);console.log('PASS zero uncaught browser exceptions');console.log('ALL BROWSER LIBRARY CHECKS PASSED');
 }

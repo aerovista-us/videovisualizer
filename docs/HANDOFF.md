@@ -63,3 +63,6 @@ Application commits 7e30a6b and fa8a463 add audio sample slots, shared master mi
 
 ## V0.7 production library increment
 Named IndexedDB saves with complete songs and project payload, revision safeguards, recovery and full binary bundles implemented at 8d727d17030ed70bd21f461fb150104324acf2a4. All ten native Node tests passed on NXCore; actual Chromium storage, reload and bundle roundtrip plus short VP9/Opus capture passed. See [V0.7 browser evidence](V07-BROWSER-EVIDENCE.md) and [production library](production-library.md). No full release acceptance yet.
+
+## V0.7.1 live effect recording
+Dedicated Record effects controls near Play, timeline and sequencer; Shift+R toggles. Manual key/pad/sample presses create timestamped cues during playback, existing autoplay continues independently, current-pass suppression prevents duplicate playback of newly recorded cues, pause auditions without recording, reset/song end finishes take. Eleven native module suites and actual Chromium overdub/record/replay regression passed. See [timeline guide](timeline-authoring.md) and [release evidence](RELEASE-ACCEPTANCE.md). No format change. V1 promotion remains pending.

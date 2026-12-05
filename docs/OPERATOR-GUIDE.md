@@ -8,10 +8,10 @@ Clone the candidate branch and serve it as described in the README. Desktop Chro
 2. Set title/artist, fighter names, P1/P2 rigs, arena, camera, colors and intensity. Defaults: Rogue vs Founder, rooftop, 144 BPM; BPM is a starting estimate, not verified from audio.
 3. Load your final MP3/WAV (browser codec dependent). Check duration and waveform; use the seek slider or timeline to verify sound. Silent rehearsal works without audio.
 4. Set BPM and beat offset (seconds), grid 1, 1/2 or 1/4 beat. Enable Snap only if it aligns to the actual track. Reduced flash/motion are on by default; they reduce rather than eliminate risk.
-5. Arm cues, press Play, perform the keys below. While armed, autoplay of existing cues is suppressed; disarm to replay. Use short practice runs.
+5. Press Record effects near Play, then play and perform the keys below. Existing automatic cues continue while recording if Auto-play is enabled. Finish effect take to stop adding cues without stopping music; Reset and Play to replay. Use short practice runs.
 6. Edit timestamps directly in the cue list; delete mistakes, undo last recorded cue, seek and replay. Demo cues are example timings, not synchronized to the finished Final Boss song.
 7. Save project and export cues; retain song file with them. For reuse of settings alone, export the FX bank or pack where applicable.
-8. Disarm, reset to beginning, record stage, then press Play. Finish recording at desired end. Inspect the downloaded file for audio, picture, sync and duration. Disable looping for final capture.
+8. Finish effect take, reset to beginning, record stage, then press Play. Finish recording at desired end. Inspect the downloaded file for audio, picture, sync and duration. Disable looping for final capture.
 9. If browser capture fails, use OBS clean fullscreen or Program Window. The popup is a silent mirror; route music audio separately. Avoid double-recording the same audio. Do not assume popup/OBS behavior works until tested.
 
 ## Keyboard reference
@@ -82,7 +82,7 @@ Use dated take versions; do not overwrite the only copy. Store media and source 
 | Pack doesn't persist | Export JSON; localStorage capped at 2 MiB serialized library, storage may be unavailable |
 | Can't play/capture | Check media readiness and decode errors; correct invalid sprite dimensions or use another pack |
 | Keys don't respond | Click outside text/select inputs; use actual Shift+digit keys for FX |
-| Wrong cues | Confirm correct pack/version and song; use original project; disarm to autoplay |
+| Wrong cues | Confirm correct pack/version and song; use original project; leave Auto-play enabled to replay existing cues |
 | Program popup blocked | Allow popup, use fullscreen instead; popup has no audio |
 | Video export fails | Keep tab active, stop capture, test supported browser/codec, use OBS as fallback |
 | Video missing sound | Confirm audio loaded before recording; check captured audio track; separate OBS audio routing |

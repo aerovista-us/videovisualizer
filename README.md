@@ -64,6 +64,7 @@ node tests/stage-timeline.test.cjs
 node tests/stage-samples.test.cjs
 node tests/macros-capture.test.cjs
 node tests/stage-library.test.cjs
+node tests/stage-live.test.cjs
 ```
 These are module tests using simulated canvas/image interfaces, not real browser or recorder acceptance. There is no checked-in CI workflow yet. Do not claim production readiness from these tests alone.
 
@@ -74,4 +75,4 @@ Save projects and pack/FX exports outside browser storage. The song is not embed
 Node 22 and an installed Chromium executable: `CHROMIUM_BIN=/path/to/chromium node tests/browser-accept.cjs` (PowerShell set `$env:CHROMIUM_BIN` separately). Uses fresh localhost origin and profile, synthetic WAV, library roundtrip and capture, with optional ffprobe inspection. See [V0.7 evidence](docs/V07-BROWSER-EVIDENCE.md). Keep the generated temporary artifacts only as test evidence.
 
 ## Live effect recording
-Record effects while the song plays, including overdubs over existing automatic cues. See [timeline authoring](docs/timeline-authoring.md). Run `node tests/stage-live.test.cjs`.
+Record effects while the song plays, including overdubs over existing automatic cues. See [timeline authoring](docs/timeline-authoring.md). Run `node tests/stage-live.test.cjs` and the updated browser regression harness.
