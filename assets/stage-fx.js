@@ -14,26 +14,25 @@ const StageFX=(function fxEngine(){
  function noise(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
  function render(c,canvas,scratch,sc,events,t,{gentle=true,motion=true,bass=0}={}){
   const w=canvas.width,h=canvas.height,list=active(events,t);if(!list.length)return;
-  let lightning=0,shake=0,distort=0,glitch=0,lightColor="#ffffff";
+  let lightning=0,shake=0,distort=0,glitch=0,lightColor="#ffffff",wipe=null;
   const rows=list.map(e=>{const p=clamp((t-e.time)/e.fx.duration),strength=e.fx.intensity*(1-p);return {...e,p,strength}});
   // Only one composite displacement pass, bounded by safety preferences.
-  for(const e of rows){const v=e.strength;if(e.fx.type==="shake")shake=Math.max(shake,v);if(e.fx.type==="distortion")distort=Math.max(distort,v);if(e.fx.type==="glitch")glitch=Math.max(glitch,v);if(e.fx.type==="lightning"&&v>lightning){lightning=v;lightColor=e.fx.color}}
+  for(const e of rows){const v=e.strength;if(e.fx.type==="shake")shake=Math.max(shake,v);if(e.fx.type==="distortion")distort=Math.max(distort,v);if(e.fx.type==="glitch")glitch=Math.max(glitch,v);if(e.fx.type==="lightning"&&v>lightning){lightning=v;lightColor=e.fx.color}if(e.fx.type==='wipe'&&(!wipe||v>wipe.strength))wipe=e;}
   if(shake||distort||glitch){
     sc.clearRect(0,0,w,h);sc.drawImage(canvas,0,0);c.save();const factor=motion?.15:1;
-    if(shake){const z=1+.025*shake*factor,dx=Math.sin(t*53)*w*.018*shake*factor,dy=Math.cos(t*41)*h*.02*shake*factor;c.drawImage(scratch,(w-w*z)/2+dx,(h-h*z)/2+dy,w*z,h*z)}
-    if(distort||glitch){const strength=Math.max(distort,glitch)*factor;const count=motion?6:14;for(let i=0;i<count;i++){const y=Math.floor(i*h/count),height=Math.min(h-y,Math.ceil(h/count));const dx=Math.sin(i*3+t*18)*w*.025*strength;c.drawImage(scratch,0,y,w,height,dx,y,w,height)}}
+    const strength=Math.max(distort,glitch)*factor,z=1+.045*shake*factor,dx=Math.sin(t*53)*w*.014*shake*factor,dy=Math.cos(t*41)*h*.014*shake*factor;const ox=(w-w*z)/2+dx,oy=(h-h*z)/2+dy;if(strength){const count=motion?6:14;for(let i=0;i<count;i++){const y=Math.floor(i*h/count),end=Math.floor((i+1)*h/count),height=end-y;const shift=Math.sin(i*3+t*18)*w*.025*strength;c.drawImage(scratch,0,y,w,height,ox+shift,oy+y*z,w*z,height*z)}}else c.drawImage(scratch,ox,oy,w*z,h*z);
     c.restore();
   }
-  for(const e of rows){const {fx,p,strength,seed}=e;if(["shake","distortion","glitch","lightning"].includes(fx.type))continue;const v=fx.intensity;c.save();c.fillStyle=c.strokeStyle=fx.color;
+  for(const e of rows){const {fx,p,strength,seed}=e;if(["shake","distortion","glitch","lightning","wipe"].includes(fx.type))continue;const v=fx.intensity;c.save();c.fillStyle=c.strokeStyle=fx.color;
    if(fx.type==="smoke"){for(let i=0;i<12;i++){const x=(noise(seed+i)*.9+.05)*w+Math.sin(p*3+i)*w*.045,y=h*(.92-p*.38+noise(seed+i+90)*.12),r=w*(.07+noise(i+seed+33)*.11+p*.025);const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,fx.color);g.addColorStop(1,fx.color+"00");c.globalAlpha=strength*.13;c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}}
    if(fx.type==="sparks"){c.globalAlpha=strength*.8;for(let i=0;i<42;i++){const a=noise(seed+i)*Math.PI*2,r=(.035+noise(seed+i+91)*.32)*w*p*(motion?.35:1),x=w*.5+Math.cos(a)*r,y=h*.5+Math.sin(a)*r+h*.16*p*p;c.fillRect(x,y,2+noise(i+7)*5,3+noise(i+8)*7)}}
    if(fx.type==="vignette"){const g=c.createRadialGradient(w/2,h/2,h*.2,w/2,h/2,w*.6);g.addColorStop(0,fx.color+"00");g.addColorStop(1,fx.color);c.globalAlpha=strength*.65;c.fillStyle=g;c.fillRect(0,0,w,h)}
    if(fx.type==="title"){c.globalAlpha=Math.min(1,p*12,(1-p)*8)*v;c.textAlign="center";c.textBaseline="middle";c.font="900 "+Math.round(h*.105*(1+(motion?0:.12)*Math.sin(p*Math.PI)))+"px system-ui";c.strokeStyle="#080a12";c.lineWidth=8;c.strokeText(fx.text,w/2,h*.48,w*.9);c.fillText(fx.text,w/2,h*.48,w*.9)}
-   if(fx.type==="wipe"){c.globalAlpha=Math.sin(Math.PI*p)*v*(gentle?.16:.6);const x=(p*2-1)*w;c.fillRect(x-w*.3,0,w*.6,h)}
+   
    if(fx.type==="letterbox"){c.globalAlpha=Math.min(1,p*10,(1-p)*8)*v;c.fillRect(0,0,w,h*.12);c.fillRect(0,h*.88,w,h*.12)}
    c.restore()
   }
-  if(lightning){c.save();c.globalAlpha=lightning*(gentle?.06:.19);c.fillStyle=lightColor;c.fillRect(0,0,w,h);c.globalAlpha=lightning*(gentle?.2:.7);c.strokeStyle=lightColor;c.lineWidth=gentle?3:7;c.beginPath();c.moveTo(w*.72,0);for(let i=1;i<=8;i++)c.lineTo(w*(.72+Math.sin(i*8)*.06-i*.017),h*i*.11);c.stroke();c.restore()}
+  if(wipe){c.save();c.fillStyle=wipe.fx.color;c.globalAlpha=Math.sin(Math.PI*wipe.p)*wipe.fx.intensity*(gentle?.08:.45);const x=(wipe.p*2-1)*w;c.fillRect(x-w*.3,0,w*.6,h);c.restore()}if(lightning){c.save();c.globalAlpha=lightning*(gentle?.06:.19);c.fillStyle=lightColor;c.fillRect(0,0,w,h);c.globalAlpha=lightning*(gentle?.2:.7);c.strokeStyle=lightColor;c.lineWidth=gentle?3:7;c.beginPath();c.moveTo(w*.72,0);for(let i=1;i<=8;i++)c.lineTo(w*(.72+Math.sin(i*8)*.06-i*.017),h*i*.11);c.stroke();c.restore()}
  }
  return {catalog,validate,defaults,validateBank,key,state,add,active,reconstruct,render};
 })();
