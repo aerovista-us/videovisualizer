@@ -24,7 +24,7 @@ Open http://127.0.0.1:8080/ in a current desktop Chromium browser. Python is onl
 | Asset Lab | asset-lab.html | Five original fighter rigs, four arenas, animation preview, transparent PNG/sprite export |
 | Pack Workshop | pack-workshop.html | Clone/create production, edit scenes/layers and pad actions, embedded raster/sprites, export pack |
 
-Five declarative packs are bundled: Rain Ritual, Subfrequency, Midnight Memphis, Afterglow and Neon Transit. The legacy renderer contains Final Boss arcade and older Ritual/Signal themes. The five rigs, four arenas and 32 production pad positions are retained. Eight universal FX pads add Shift+1–8; unassigned production pads are disabled in declarative packs.
+Six declarative packs are bundled: Rain Ritual, Subfrequency, Midnight Memphis, Afterglow, Neon Transit and Prism Forge. The legacy renderer contains Final Boss arcade and older Ritual/Signal themes. The five rigs, four arenas and 32 production pad positions are retained. Eight universal FX pads add Shift+1–8; unassigned production pads are disabled in declarative packs.
 
 ## Documentation
 
@@ -36,7 +36,7 @@ Five declarative packs are bundled: Rain Ritual, Subfrequency, Midnight Memphis,
 | [FILE-FORMATS](docs/FILE-FORMATS.md) | Version contracts, schema and limits |
 | [RELEASE-ACCEPTANCE](docs/RELEASE-ACCEPTANCE.md) | Evidence, test commands, browser gate, release/rollback |
 | [ROADMAP](docs/ROADMAP.md) | Ordered engineering backlog, SampleDeck design and acceptance criteria |
-| [Production packs](docs/production-packs.md) | API v1/v2 overview |
+| [Production packs](docs/production-packs.md) | API v1/v2 overview; v3 elements in Element Forge |
 | [Director](docs/director-preview.md) | Timeline, local library and program mirror |
 | [Multimedia](docs/multimedia-packs.md) | Raster and sprite layer authoring |
 | [Workshop](docs/pack-workshop.md) | No-code pack authoring |

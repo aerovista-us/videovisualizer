@@ -66,3 +66,6 @@ Named IndexedDB saves with complete songs and project payload, revision safeguar
 
 ## V0.7.1 live effect recording
 Dedicated Record effects controls near Play, timeline and sequencer; Shift+R toggles. Manual key/pad/sample presses create timestamped cues during playback, existing autoplay continues independently, current-pass suppression prevents duplicate playback of newly recorded cues, pause auditions without recording, reset/song end finishes take. Eleven native module suites and actual Chromium overdub/record/replay regression passed. See [timeline guide](timeline-authoring.md) and [release evidence](RELEASE-ACCEPTANCE.md). No format change. V1 promotion remains pending.
+
+## V0.7.2 Element Forge
+Ten new procedural element types with transform/animation/blend controls, built-in Prism Forge production (three scenes), six additional universal FX types, and Workshop add/duplicate/geometry authoring. API v3 extends v2; v1/v2 packs remain compatible. Twelve native test suites and real Chromium element/FX/Workshop regression passed. See [element guide](element-forge.md) and release acceptance. Main unchanged.

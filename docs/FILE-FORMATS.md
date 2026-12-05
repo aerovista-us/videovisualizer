@@ -87,3 +87,6 @@ Project v3 also includes `macros`, up to 32 named groups, each scoped to pack ID
 
 ## V0.7 full production bundle
 .stagebundle: ASCII 8-byte magic STAGEB1 followed by newline, four-byte big-endian manifest length, UTF-8 JSON {version:1,project:<project envelope>,song:null or {name,type,size}}, followed by exactly size raw audio bytes. Project JSON format remains v3; cue format v4. No ZIP extraction or executable content. 90 MiB manifest, 100 MiB song; IndexedDB 40 entries, 512 MiB logical aggregate. See [production library](production-library.md).
+
+## V0.7.2 production API v3
+API v3 preserves v2 media contracts and adds tunnel, laser, grid, orbital, equalizer, nebula, shards, frame, spectrum and glyphs. New fields: accent hex color, x/y -1..2, width/height .05..3, rotation ±360, detail 0..1, reactivity 0..2, motion none/drift/pulse/spin, blend source-over/screen/multiply/lighter. Existing layer limits and pack validation remain. FX definitions now accept shockwave, flare, confetti, scan, impact and focus in addition to the original ten. Project v3/cue v4 envelopes unchanged. Earlier applications reject new types; current version accepts older formats. See [Element Forge](element-forge.md).
