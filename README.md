@@ -3,7 +3,7 @@
 
 A local-first, keyboard-performed music-video studio. The stage is a 1920×1080 canvas; load a song, perform a visual world in time with the music, record the cues, refine the take, and capture the result. The permanent transport, sequencer and capture engine is separate from declarative production packs and reusable universal effects.
 
-**Release state:** V0.8.0 Transition Director development candidate. Eight reusable transition presets, first-class transition cues, timeline lane, and project/cue format upgrades are implemented. 14 native test suites and the full Chromium browser regression now pass. Shared-folder installation is the next promotion step. Main promotion remains gated on V1 acceptance. See [developer handoff](docs/HANDOFF.md), [release acceptance](docs/RELEASE-ACCEPTANCE.md) and [PR #1](https://github.com/aerovista-us/videovisualizer/pull/1).
+**Release state:** V0.8.0 Transition Director development candidate. Eight reusable transition presets, first-class transition cues, timeline lane, and project/cue format upgrades are implemented. 14 native test suites and the full Chromium browser regression pass. V0.8.0 is installed in the NXCore shared StageDeck folder. The open localhost:8080 browser tab still reports V0.7.4 because it is served by a separate local copy; see the handoff. Main promotion remains gated on V1 acceptance. Main promotion remains gated on V1 acceptance. See [developer handoff](docs/HANDOFF.md), [release acceptance](docs/RELEASE-ACCEPTANCE.md) and [PR #1](https://github.com/aerovista-us/videovisualizer/pull/1).
 
 ## Start locally
 

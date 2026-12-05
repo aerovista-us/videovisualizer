@@ -110,3 +110,6 @@ Candidate `90d0527c23b8a38b1efa38a84eb269b4a08dace7` on NXCore: 13/13 native sui
 - **Evidence:** `/tmp/stagedeck-browser-KE4w1P` on NXCore.
 
 **Decision:** V0.8.0 feature acceptance PASS as a development candidate. This does not authorize main promotion or V1 release. Transitions are deterministic color/shape overlays that mask a scene cut; dual-source crossfades and independent Preview/Program renderers remain V0.8.1. Windows localhost tab and long real-song rehearsal remain separate operator checks.
+
+## Shared-folder installation record — December 5, 2026
+The accepted V0.8.0 candidate was installed at `/srv/ACOS/Apps/AudioTools/STAGEDECK` (UNC: `\\100.115.9.61\acos\Apps\AudioTools\STAGEDECK`). The previous V0.7.5 directory was preserved as `/srv/ACOS/Apps/AudioTools/STAGEDECK.backup-v0.7.5-20261205-143922`. The deployment archive contained 61 files; every file was verified against the source archive by SHA-256. All 14 native suites passed again from the deployed folder. The NXCore listener on 127.0.0.1:8080 did not serve this share. The connected browser tab at `http://localhost:8080/` was separately inspected and still reports V0.7.4; Windows localhost remains a distinct, not-yet-synchronized copy. Do not treat shared-folder deployment as proof that the Windows localhost server is updated.
